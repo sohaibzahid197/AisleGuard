@@ -32,6 +32,8 @@ export class EventStore {
   events: StoredEvent[] = [];
   incidents: Incident[] = [];
   private seen = new Set<string>();
+  private lastId = new Map<string, number>();   // per src:boot, to expose gaps in the QNX event stream
+  lastGap: StoredEvent | null = null;           // set by add() when it inserted an AUDIT_GAP marker
   private open: Incident | null = null;
   private nextIncident = 1;
   private logFile: string | null;
@@ -50,6 +52,21 @@ export class EventStore {
     if (this.seen.has(key)) return null;
     this.seen.add(key);
     if (this.seen.size > 20000) this.seen = new Set([...this.seen].slice(-10000));
+    const stream = `${e.src}:${e.boot}`;
+    const last = this.lastId.get(stream);
+    if (last !== undefined && e.id > last + 1) {
+      // never let missing QNX events disappear silently from the host audit trail
+      const lo = last + 1, hi = e.id - 1;
+      const gap: StoredEvent = {
+        t: 'event', src: e.src, boot: e.boot, id: -1, t_ms: e.t_ms, type: 'AUDIT_GAP',
+        text: `AUDIT GAP: QNX ${e.src} event${lo === hi ? ' ' + lo : 's ' + lo + '-' + hi} not received by the host (link outage); the authoritative record is events.log on QNX`,
+        key: `${stream}:gap:${lo}-${hi}`, rx_ms: Date.now(), plant,
+      };
+      this.events.push(gap);
+      this.lastGap = gap;
+      if (this.logFile) fs.appendFile(this.logFile, JSON.stringify({ ...gap, plant: undefined }) + '\n', () => {});
+    }
+    if (last === undefined || e.id > last) this.lastId.set(stream, e.id);
     const se: StoredEvent = { ...e, key, rx_ms: Date.now(), plant };
     this.events.push(se);
     if (this.events.length > 5000) this.events.splice(0, 1000);

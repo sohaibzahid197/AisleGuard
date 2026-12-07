@@ -1,0 +1,35 @@
+# AisleGuard QNX build  2026-12-07T10:42:38Z
+cc: targets available in /work/qnx800/host/linux/x86_64/etc/qcc:
+	12.2.0,gcc_ntox86_64	(default)
+	12.2.0,gcc_ntoaarch64le
+rm -rf build
+mkdir -p build/x86_64
+qcc -Vgcc_ntox86_64 -std=gnu11 -O2 -g -Wall -Wextra -Werror -Wshadow -Wformat=2 -fstack-protector-strong -D_FORTIFY_SOURCE=2 -Icommon -Isafety -Igateway -o build/x86_64/ag_sensor sensor/ag_sensor.c common/ag_names.c -lm
+qcc -Vgcc_ntox86_64 -std=gnu11 -O2 -g -Wall -Wextra -Werror -Wshadow -Wformat=2 -fstack-protector-strong -D_FORTIFY_SOURCE=2 -Icommon -Isafety -Igateway -o build/x86_64/ag_safety safety/ag_safety.c safety/safety_core.c common/ag_names.c -lm
+qcc -Vgcc_ntox86_64 -std=gnu11 -O2 -g -Wall -Wextra -Werror -Wshadow -Wformat=2 -fstack-protector-strong -D_FORTIFY_SOURCE=2 -Icommon -Isafety -Igateway -o build/x86_64/ag_supervisor supervisor/ag_supervisor.c common/ag_names.c -lm
+qcc -Vgcc_ntox86_64 -std=gnu11 -O2 -g -Wall -Wextra -Werror -Wshadow -Wformat=2 -fstack-protector-strong -D_FORTIFY_SOURCE=2 -Icommon -Isafety -Igateway -o build/x86_64/ag_gateway gateway/ag_gateway.c gateway/gw_parse.c common/ag_hmac.c common/ag_names.c -lm -lsocket
+qcc -Vgcc_ntox86_64 -std=gnu11 -O2 -g -Wall -Wextra -Werror -Wshadow -Wformat=2 -fstack-protector-strong -D_FORTIFY_SOURCE=2 -Icommon -Isafety -Igateway -o build/x86_64/ag_ctl tools/ag_ctl.c common/ag_names.c -lm
+qcc -Vgcc_ntox86_64 -std=gnu11 -O2 -g -Wall -Wextra -Werror -Wshadow -Wformat=2 -fstack-protector-strong -D_FORTIFY_SOURCE=2 -Icommon -Isafety -Igateway -o build/x86_64/ag_unit tests/ag_unit.c safety/safety_core.c gateway/gw_parse.c common/ag_hmac.c common/ag_names.c -lm
+qcc -Vgcc_ntox86_64 -std=gnu11 -O2 -g -Wall -Wextra -Werror -Wshadow -Wformat=2 -fstack-protector-strong -D_FORTIFY_SOURCE=2 -Icommon -Isafety -Igateway -o build/x86_64/ag_rmtest tests/ag_rmtest.c common/ag_names.c -lm
+qcc -Vgcc_ntox86_64 -std=gnu11 -O2 -g -Wall -Wextra -Werror -Wshadow -Wformat=2 -fstack-protector-strong -D_FORTIFY_SOURCE=2 -Icommon -Isafety -Igateway -o build/x86_64/ag_spoof tests/ag_spoof.c -lm
+  Class:                             ELF64
+  OS/ABI:                            UNIX - System V
+  Machine:                           Advanced Micro Devices X86-64
+ag_ctl:        ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=e636c08bf88053f1aa2849adc7f5af58, with debug_info, not stripped
+ag_gateway:    ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=207d844a4f78105c227316b811b777be, with debug_info, not stripped
+ag_rmtest:     ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=f21959b0729323d237d3252bcf2649ea, with debug_info, not stripped
+ag_safety:     ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=dc0697a31f1e1b136f8560c5213e7d05, with debug_info, not stripped
+ag_sensor:     ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=a4e20082546177da9e8bb4b3fb2c4058, with debug_info, not stripped
+ag_spoof:      ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=7a0f994d94b44c7e334754cc34156d6a, with debug_info, not stripped
+ag_supervisor: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=fb9a93adf15e7328b3fc1c253329efff, with debug_info, not stripped
+ag_unit:       ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=7963c9b259355140ab9b5abb2e0bc2dc, with debug_info, not stripped
+9711adc1420a4fdefd6b0fdd7f57c1d40319383fa3598d8141e4e3e8282e27cb  ag_ctl
+7c11b4e02e90efaedd4dbbb7c0376dc7d939a5772a67a6ce03808e75155da597  ag_gateway
+f5ef2eaac0db4cb842ae2999776a9b570b16057e2a33b19de8fb49058cef3ff9  ag_rmtest
+8e91004533b44c91844eb25ce77d826ce20ff46a3b728ad4c9a1eebf4969e93b  ag_safety
+aa55775263abeb0d4da17bc00a55ba0135f9eb5e939f7c03fa5866ba47bb29ec  ag_sensor
+7e3d6de5211fc2d9f7fa97210cca0b2ec854260d0ba6c5ea3ddca26140beb4b6  ag_spoof
+443b2bdb98acbb539a161dd3978e6c7c627b36b1cff57ab51aaf8b32417a3446  ag_supervisor
+bbaeff4bae5f8413a625d5843c915e929b32d5319872f296a07c0f68374d0a8d  ag_unit
+BUILD OK -> <repo>/qnx/build/x86_64
+<repo>/qnx/build/x86_64/ag_safety: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=dc0697a31f1e1b136f8560c5213e7d05, with debug_info, not stripped

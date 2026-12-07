@@ -97,7 +97,9 @@ export class App extends EventEmitter {
         if (m.online === 1) { this.sup = m; this.supRxMs = now; } else this.sup = null;
         break;
       case 'event': {
+        this.store.lastGap = null;
         const se = this.store.add(m, this.plant.snapshot());
+        if (this.store.lastGap) this.emit('event', this.store.lastGap);
         if (se) this.emit('event', se);
         break;
       }

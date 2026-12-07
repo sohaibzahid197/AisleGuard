@@ -1,0 +1,25 @@
+✔ T1 normal patrol: MOVING, authorised = requested (1318.514708ms)
+✔ T2 obstacle in warning zone: SLOWDOWN, auth <= v_slow (984.658959ms)
+✔ T3 obstacle reaches stop distance: PROTECTIVE_STOP, auth 0, robot stops (4109.525875ms)
+✔ T4 stale sensor (driver stall): SENSOR_FAULT, auth 0 (1982.690125ms)
+✔ T5 encoder/LiDAR disagreement: SENSOR_FAULT, auth 0 (2341.64125ms)
+✔ T6+T7+T9+T10 sensor process crash -> supervisor restart -> validation -> ACK (2833.862875ms)
+✔ T8 corrupt frames keep the robot out of validation (4389.6455ms)
+✔ T11 communication loss host<->QNX: plant stops; recovery path after reconnect (4097.113458ms)
+✔ T11b TCP link drop: gateway reconnects, no motion without fresh authorisation (53.412584ms)
+✔ T12 safety controller crash: restart, starts non-moving, needs ACK (2851.251ms)
+✔ T13 four sensor crashes within 60 s -> LOCKOUT; auth stays 0; operator reset (8150.931459ms)
+✔ T14 E-stop latches; ACK alone fails; RESET + ACK -> READY (2130.985625ms)
+✔ T15 E-stop latch survives a safety controller crash (3975.842792ms)
+✔ T16 QNX clamps requests above its beam-resolution speed limit (418.019333ms)
+samples=832 states_seen=IDLE,RECOVERY_VALIDATION,READY,MOVING,SLOWDOWN,PROTECTIVE_STOP,SENSOR_FAULT,RECOVERY_PENDING,LOCKOUT,EMERGENCY_STOP
+✔ T17 no surprise resume: a fault ends the patrol; ACK gives READY, not motion (3701.385708ms)
+✔ INV global invariants held for the whole run (1.132959ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 43529.070334

@@ -1,0 +1,35 @@
+== 0 environment
+QNX VM reachable: QNX qnxdemo 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+== 1 stop all project processes
+== 2 clean generated artifacts (project only)
+removed qnx/build, host/dashboard/dist, QNX:/data/aisleguard
+== 3 clean build of every QNX component (qcc, QNX SDP 8.0, in the build container)
+QNX build: OK (ag_ctl ag_gateway ag_rmtest ag_safety ag_sensor ag_spoof ag_supervisor ag_unit )
+== 4 dashboard build
+dashboard build: OK
+== 5 deploy to QNX
+deploy: OK
+== 6 on-target QNX tests (unit + resource manager + process/persistence)
+QNX tests: pass: 80  fail: 0
+== 6b real QNX gateway vs impostor host bridge (system stopped)
+gateway auth (G01-G02): PASS
+== 7 host offline tests (Mac, node --test)
+host offline: ℹ tests 29 ℹ pass 29 ℹ fail 0 ℹ skipped 0 ℹ todo 0 
+== 8 start QNX system + host bridge
+QNX gateway connected to bridge: yes
+dashboard GET / -> 200
+== 9 live integration scenarios vs real QNX (T1-T16 + invariant sampler)
+live: ℹ tests 16 ℹ pass 16 ℹ fail 0 ℹ skipped 0 ℹ todo 0 
+== 10 demo sequence (fast)
+demo sequence: OK
+LOCKOUT latch cleared by authorised reset: yes
+== 11 shutdown
+shutdown: clean (0 AisleGuard processes on QNX, bridge port closed)
+== 12 publish this cycle's raw outputs to tests/reports and regenerate summary.json from them
+QNX on-target unit (ag_unit): 53/53 pass, 0 fail, 0 not run
+QNX resource manager (ag_rmtest + R17/R18): 18/18 pass, 0 fail, 0 not run
+QNX process/persistence/local trust (R19-R27): 9/9 pass, 0 fail, 0 not run
+Real QNX gateway vs impostor host (G01-G02): 2/2 pass, 0 fail, 0 not run
+Host offline (protocol, AI isolation, HTTP security, link auth): 29/29 pass, 0 fail, 0 not run
+Live scenarios T1-T17 + invariants vs real QNX: 16/16 pass, 0 fail, 0 not run
+CYCLE RESULT: PASS

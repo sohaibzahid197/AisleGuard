@@ -46,6 +46,11 @@
   the supervisor). The log writer can drop events if it falls behind (the drop count is logged).
 - `scripts/env.sh` assumes a local layout (container name, SSH key location); override via env.
 
+- **Intermittent supervisor-restart test failure (R24).** In 1 of 6 cycles on 7 Dec 2026 the restarted supervisor
+  vanished within 3 s after starting its children (no duplicates). Cause not established; 20 isolated repeats
+  and later cycles passed. The shared VM was busy with another project's tests at the time. R24 now prints
+  diagnostics on failure.
+
 ## Host and link
 
 - **Link is not encrypted.** The handshake authenticates both ends, but status and commands are visible to
@@ -57,6 +62,15 @@
   observed run stated that the supervisor killed the sensor, when the sensor was killed and the supervisor
   detected it. The deterministic incident summary is the reference.
 
+- **Host audit trail can miss events during an outage.** QNX's own `events.log` is complete. When messages are
+  lost in transit without a TCP reconnect (the dashboard's simulated "Comm loss" does exactly this), the host
+  copy misses those events. Since the pre-submission audit the host inserts an explicit `AUDIT_GAP` entry naming
+  the missing QNX event ids (H10); the missing events themselves are not fetched back. A real TCP reconnect
+  replays history and fills the gap.
+- **Frozen-LiDAR and encoder faults need motion.** Both checks compare against movement, so the
+  `freeze_lidar` and `encoder_zero` fault modes are only detected while the robot is moving (verified in the
+  browser: LIDAR_FROZEN and ENCODER_MISMATCH while patrolling; neither at standstill).
+
 ## Resolved in final audit
 
 - Dashboard build script added (`scripts/build_dashboard.sh`).
@@ -67,3 +81,4 @@
 - Event logging moved out of the control thread to a separate RR10 writer thread (R25).
 - First local connection is no longer trusted as the gateway: mutual HMAC link authentication (H40–H46,
   G01–G02, U4A).
+- Silent gaps in the host audit trail after a link outage are now marked `AUDIT_GAP` (H10; pre-submission audit).

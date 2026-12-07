@@ -37,6 +37,20 @@ The shared QEMU VM itself was not restarted; it is shared infrastructure and was
 
 The QNX-compiled category means the qcc build of all 8 binaries; it succeeded in both cycles with `-Wall -Wextra -Werror`.
 
+## Pre-submission audit, 7 Dec 2026
+Six more clean cycles: `presub-cycle1`, `presub-cycle2` (127 checks, all pass), then after the AUDIT_GAP fix `postfix-cycle1` to `postfix-cycle4` (128 checks: host offline now 30 with H10).
+
+| Cycle | Pass | Fail | Not run |
+|---|---|---|---|
+| presub-cycle1 | 127 | 0 | 0 |
+| presub-cycle2 | 127 | 0 | 0 |
+| postfix-cycle1 | 128 | 0 | 0 |
+| postfix-cycle2 | 127 | **1 (R24, intermittent; see `FINAL_PRE_SUBMISSION_AUDIT.md`)** | 0 |
+| postfix-cycle3 | 128 | 0 | 0 |
+| postfix-cycle4 | 128 | 0 | 0 |
+
+`tests/reports/` and the dashboard's Tests tab hold postfix-cycle4. Every dashboard control was clicked against the live system; the feature matrix is in `FINAL_PRE_SUBMISSION_AUDIT.md`. A paced demo rehearsal took 2:08.
+
 ## Browser and manual checks (not automated)
 Done once, in the built-in browser at 1920×1080, against the live system:
 - Every Live-tab control was used.

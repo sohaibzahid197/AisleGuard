@@ -1,0 +1,37 @@
+✔ H20 ai.ts imports only the incident module (1.949875ms)
+✔ H21 incidents.ts does not import control modules (0.167167ms)
+✔ H22 AI output never reaches an action/command path (1.262167ms)
+✔ H23 AI analyst unavailable => explicit "unavailable" result, no exception (11.324958ms)
+✔ H30 foreign Host header rejected (DNS rebinding) (5.349ms)
+✔ H31 cross-origin POST rejected (0.5105ms)
+✔ H32 non-JSON POST rejected (0.350209ms)
+✔ H33 oversized body rejected with 400 (0.369292ms)
+✔ H34 unknown action / prototype names rejected (1.512167ms)
+✔ H35 out-of-range parameters rejected (0.811792ms)
+✔ H36 commands fail cleanly without QNX; no fake state invented (0.492458ms)
+✔ H37 no QNX => plant never moves even with autopilot requesting (600.941958ms)
+✔ H38 path traversal on static files blocked (2.953542ms)
+✔ H40 impostor without hello is dropped and never adopted (2.565166ms)
+✔ H41 gateway with the wrong key is rejected (host proof does not verify for it either) (1.401458ms)
+✔ H42 idle squatter does not block the real gateway; mutual proof verifies (302.538459ms)
+✔ H43 key never crosses the link or reaches the API view (305.269292ms)
+✔ H44 no key file => every gateway refused (fail closed) (2.025291ms)
+✔ H45 replayed old-style hello carrying the key in clear is refused (0.805208ms)
+✔ H46 linkMac matches RFC 4231 test case 2 construction (0.158834ms)
+✔ H01 valid status parses (0.458166ms)
+✔ H02 unknown state rejected (0.05575ms)
+✔ H03 non-finite / missing authorisation rejected (0.062875ms)
+✔ H04 wrong beam count rejected (0.039125ms)
+✔ H05 garbage lines rejected (0.062834ms)
+✔ H06 reply with bad state rejected (0.030458ms)
+✔ H07 move builder clamps and refuses non-finite (0.094625ms)
+✔ H08 frame builder validates seq and beams, NaN encoded (0.10225ms)
+✔ H09 incident summary is chronological and includes LOCKOUT reset before the accepted ACK (1.102375ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 753.656833

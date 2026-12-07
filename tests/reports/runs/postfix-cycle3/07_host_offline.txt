@@ -1,0 +1,38 @@
+✔ H20 ai.ts imports only the incident module (1.043542ms)
+✔ H21 incidents.ts does not import control modules (0.121125ms)
+✔ H22 AI output never reaches an action/command path (1.050584ms)
+✔ H23 AI analyst unavailable => explicit "unavailable" result, no exception (11.475625ms)
+✔ H10 a gap in the QNX event ids is recorded as AUDIT_GAP; replayed duplicates add nothing (1.856375ms)
+✔ H30 foreign Host header rejected (DNS rebinding) (4.8845ms)
+✔ H31 cross-origin POST rejected (0.51425ms)
+✔ H32 non-JSON POST rejected (0.334625ms)
+✔ H33 oversized body rejected with 400 (0.426167ms)
+✔ H34 unknown action / prototype names rejected (1.597083ms)
+✔ H35 out-of-range parameters rejected (0.748084ms)
+✔ H36 commands fail cleanly without QNX; no fake state invented (0.472459ms)
+✔ H37 no QNX => plant never moves even with autopilot requesting (602.615625ms)
+✔ H38 path traversal on static files blocked (1.351667ms)
+✔ H40 impostor without hello is dropped and never adopted (2.600042ms)
+✔ H41 gateway with the wrong key is rejected (host proof does not verify for it either) (0.705ms)
+✔ H42 idle squatter does not block the real gateway; mutual proof verifies (301.413792ms)
+✔ H43 key never crosses the link or reaches the API view (304.529792ms)
+✔ H44 no key file => every gateway refused (fail closed) (2.356417ms)
+✔ H45 replayed old-style hello carrying the key in clear is refused (1.292416ms)
+✔ H46 linkMac matches RFC 4231 test case 2 construction (0.435833ms)
+✔ H01 valid status parses (0.897958ms)
+✔ H02 unknown state rejected (0.09975ms)
+✔ H03 non-finite / missing authorisation rejected (0.108042ms)
+✔ H04 wrong beam count rejected (0.072291ms)
+✔ H05 garbage lines rejected (0.108625ms)
+✔ H06 reply with bad state rejected (0.05425ms)
+✔ H07 move builder clamps and refuses non-finite (0.177292ms)
+✔ H08 frame builder validates seq and beams, NaN encoded (0.186958ms)
+✔ H09 incident summary is chronological and includes LOCKOUT reset before the accepted ACK (0.579875ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 743.104709

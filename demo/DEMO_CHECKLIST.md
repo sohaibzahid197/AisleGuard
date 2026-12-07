@@ -9,7 +9,9 @@
 - [ ] Tests tab: the summary's generated time is from the latest run. Every row has 0 fail and 0 not run.
 - [ ] Ollama running if you plan to show "Explain with local AI". Otherwise skip that step; do not stage it.
 - [ ] Notifications off, and no personal email, account or file names on screen.
-- [ ] Screen recorder ready. The video must be under 3 minutes.
+- [ ] Fresh slate done (`demo/DEMO_SETUP.md`): incident list empty, Live tab READY after one ACK.
+- [ ] No terminal on screen shows a file path with your name, the link key or `scripts/env.local.sh`. Keep terminals off camera; everything in the script happens in the browser.
+- [ ] Screen recorder ready (QuickTime: File → New Screen Recording, microphone on). The video must be under 3 minutes; the rehearsal took 2:08.
 
 ## During recording, check that each response really appears
 - [ ] Patrol: MOVING, authorised ≤ 0.70 m/s.
@@ -23,4 +25,6 @@ If any response does not appear, stop and re-record. Never cut around a missing 
 
 ## After recording
 - [ ] `scripts/bridge_stop.sh && scripts/qnx_stop.sh`
-- [ ] You upload the video to YouTube and submit on Devpost yourself, after reviewing `submission/DEVPOST_TEXT.md`.
+- [ ] Watch the whole video; check it is under 3:00 and every safety response is visible.
+- [ ] Upload to YouTube as **Public** (the rules require a publicly visible video), copy the URL into `submission/DEVPOST_TEXT.md`.
+- [ ] Follow `submission/DEVPOST_CHECKLIST.md` and submit yourself.

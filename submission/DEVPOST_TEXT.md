@@ -1,5 +1,7 @@
 # AisleGuard — Devpost text (draft; you submit it yourself)
 
+**Category:** Robotics & Medical
+
 **Tagline:** Every movement has a safety boundary. Every failure has a controlled response.
 
 ## Inspiration
@@ -30,7 +32,7 @@ C11 on QNX SDP 8.0 (qcc, x86_64), running in the QNX 8.0 QEMU VM. Each QNX mecha
 | `ConnectClientInfo`, `MsgInfo` + `/proc` (`DCMD_PROC_INFO`) | `ag_safety.c`, `ag_supervisor.c` | Only the processes the supervisor started can report status or command motion; E-stop stays open to everyone |
 | `pthread` priorities | `ag_safety.c` | A low-priority log-writer thread keeps file I/O out of the control thread |
 
-Host side: Node.js 22 (TypeScript, no build step) for the bridge and plant, React + Vite for the dashboard.
+Host side: Node.js 24 (TypeScript run directly by node) for the bridge and plant, React + Vite for the dashboard.
 
 ## Challenges
 - Making every failure fail closed. Examples:
@@ -46,7 +48,21 @@ Host side: Node.js 22 (TypeScript, no build step) for the bridge and plant, Reac
 - Limiting speed to what the beam spacing can actually protect. The configured 1.0 m/s is clamped to about 0.70 m/s for objects 0.30 m wide or wider.
 
 ## Accomplishments
-Results of our own test suites, executed on the QNX 8.0 VM and the Mac in two clean build-deploy-test cycles: see `FINAL_TEST_RESULTS.md`. Raw outputs are in `tests/reports/runs/final-cycle1` and `final-cycle2`.
+- Every safety decision is made on QNX 8.0, and every fault in the demo is a real fault on QNX: the LiDAR driver process is really killed, and the supervisor really restarts it.
+- Our own test suites run on the QNX 8.0 VM and the Mac in repeated clean build-deploy-test cycles. Each cycle runs 128 automated checks:
+  - 53 unit tests compiled with qcc and run on QNX
+  - 18 resource-manager tests and 9 process, persistence and local-trust tests on QNX
+  - 2 tests where the real QNX gateway refuses an impostor host
+  - 30 host tests
+  - 16 live scenarios against the running QNX system
+- We clicked every dashboard control in a browser against the live system and checked each response against the state QNX reported.
+- Raw outputs are in `tests/reports/runs/`, summarised in `FINAL_TEST_RESULTS.md`, including the failures we hit and fixed.
+
+## Limitations (honest list)
+- A demonstrator, **not certified**; the robot, sensors and warehouse are simulated.
+- Root on QNX can defeat the local process checks; the host link is authenticated but not encrypted.
+- Objects narrower than 0.30 m can fall between LiDAR beams; the supervisor itself is not watched.
+- The AI explanation is advisory and can be wrong. Full list: `docs/KNOWN_LIMITATIONS.md`.
 
 ## What we learned
 A restart is not a recovery. Validation, operator intent and persisted latches matter as much as detection.
@@ -61,5 +77,5 @@ A restart is not a recovery. Validation, operator intent and persisted latches m
 qnx, c, node.js, typescript, react, vite, qemu, ollama
 
 ## Links (you fill these in)
-- Repository: <public GitHub URL after you push>
+- Repository: https://github.com/sohaibzahid197/AisleGuard
 - Video (under 3 min, YouTube): <URL after you upload>

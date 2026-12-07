@@ -5,7 +5,7 @@ Everything below is local: a Mac and the QNX 8.0 x86_64 QEMU VM. Nothing is uplo
 ## Prerequisites
 - QNX VM running and reachable by SSH (`scripts/qnx_vm_check.sh` prints `QNX VM reachable`). The VM is shared infrastructure: start it the usual way in your own terminal. The AisleGuard scripts never start, stop or reset it.
 - The `qnx-build` Docker container is running (it holds the QNX SDP 8.0 toolchain).
-- Node.js 22 or newer on the Mac.
+- Node.js 24 or newer on the Mac (the backend runs TypeScript directly).
 - Optional: Ollama with `llama3.2`, used only for the advisory "Explain with local AI" button. Without it the button shows "unavailable"; nothing else changes.
 
 ## Clean start (about 2 minutes)
@@ -19,6 +19,14 @@ scripts/qnx_start.sh                             # supervisor starts sensor, saf
 scripts/bridge_start.sh                          # Mac bridge + dashboard on http://127.0.0.1:7601
 ```
 Open http://127.0.0.1:7601. Within about 2 s the state badge leaves "QNX OFFLINE". It then shows RECOVERY_VALIDATION once 20 valid frames have arrived. Press **Operator ACK** to reach READY.
+
+## Fresh slate right before you press Record (about 20 s)
+A rehearsal leaves incidents behind, and the gateway replays QNX's event history after a bridge restart. To start the video with an empty incident list, restart the QNX processes too (this does not touch the VM):
+```bash
+cd <PROJECT_DIR>
+scripts/bridge_stop.sh; scripts/qnx_stop.sh; scripts/qnx_start.sh; scripts/bridge_start.sh
+```
+Reload http://127.0.0.1:7601, wait for RECOVERY_VALIDATION (20/20), click **Operator ACK** → READY. Then start recording.
 
 Rehearse once with `node scripts/demo_sequence.mjs --fast`. It needs about 20 s and exits 0 only if every expected QNX safety response appeared. It ends in READY with no latch files left behind.
 

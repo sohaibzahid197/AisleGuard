@@ -1,6 +1,6 @@
 # AisleGuard process-level tests executed on QNX (supervisor restart / persistence / local trust)
 # host: QNX qnxdemo 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
-# date: 2026-12-07T00:38:00Z
+# date: 2026-12-07T10:45:14Z
 --- R19 four real sensor crashes (SIGKILL from outside) -> LOCKOUT persisted to disk ---
 PASS R19 LOCKOUT entered and persisted
 --- R20 supervisor killed and restarted: LOCKOUT is restored, sensor stays down ---
@@ -25,6 +25,6 @@ supervisor=1 sensor=1 safety=1 gateway=1
 PASS R24 no duplicate children after supervisor restart
 --- R25 event log written by a separate RR-10 thread; the control thread is FIFO ---
      pid tid name                         prio STATE          Blocked                     
-77979672   1 ata/aisleguard/bin/ag_safety  18f RECEIVE        1                           
-77979672   2 ata/aisleguard/bin/ag_safety  10r NANOSLEEP                                  
+115785752   1 ata/aisleguard/bin/ag_safety  18f RECEIVE        1                           
+115785752   2 ata/aisleguard/bin/ag_safety  10r NANOSLEEP                                  
 PASS R25 separate log writer thread at prio 10 RR, events logged

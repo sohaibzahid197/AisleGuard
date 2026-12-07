@@ -1,0 +1,30 @@
+# AisleGuard process-level tests executed on QNX (supervisor restart / persistence / local trust)
+# host: QNX qnxdemo 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+# date: 2026-12-07T10:22:25Z
+--- R19 four real sensor crashes (SIGKILL from outside) -> LOCKOUT persisted to disk ---
+PASS R19 LOCKOUT entered and persisted
+--- R20 supervisor killed and restarted: LOCKOUT is restored, sensor stays down ---
+slay: Unable to find process 'ag_sensor'
+sensor pid reported by the restarted supervisor: -1
+PASS R20 LOCKOUT restored after supervisor restart
+PASS R21 controller reports LOCKOUT after supervisor restart
+--- R23 an unrelated process spoofs supervisor all-clear + controller heartbeats: ignored ---
+sent 40 spoofed SUPSTATE and HEARTBEAT pulses
+PASS R23 spoofed SUPSTATE cannot lift LOCKOUT
+--- R22 a non-gateway local process cannot reset LOCKOUT; the disk latch stays ---
+PASS R22 LOCKOUT reset refused from non-gateway process
+--- clean restart without LOCKOUT for the next checks ---
+slay: Unable to find process 'ag_sensor'
+--- R26 a non-gateway local process cannot MOVE / ACK / RESET; E-stop stays open to everyone ---
+move_refused=1 ack_refused=1 estop_rc=0 estopped=1 reset_refused=1 still_estopped=1
+PASS R26 only the supervised gateway may command motion/ACK/RESET; E-stop open
+--- R27 E-stop latch survives a full restart (persisted, fail closed) ---
+PASS R27 E-stop restored after restart
+--- R24 supervisor alone is killed and restarted: orphans are cleaned up, exactly one of each child ---
+supervisor=1 sensor=1 safety=1 gateway=1
+PASS R24 no duplicate children after supervisor restart
+--- R25 event log written by a separate RR-10 thread; the control thread is FIFO ---
+     pid tid name                         prio STATE          Blocked                     
+90484765   1 ata/aisleguard/bin/ag_safety  18f RECEIVE        1                           
+90484765   2 ata/aisleguard/bin/ag_safety  10r NANOSLEEP                                  
+PASS R25 separate log writer thread at prio 10 RR, events logged

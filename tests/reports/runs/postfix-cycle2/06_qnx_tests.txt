@@ -1,0 +1,4 @@
+SUMMARY unit total=53 pass=53 fail=0
+SUMMARY rm total=16 pass=16 fail=0
+FAIL R24 no duplicate children after supervisor restart
+pass: 79  fail: 1

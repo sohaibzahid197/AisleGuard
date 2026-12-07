@@ -1,5 +1,9 @@
 # Demo script (target 2:30, hard limit under 3:00)
 
+**Rehearsed 7 Dec 2026 against live QNX: 2:08 end to end**, clicking the dashboard buttons and pausing for each line of narration at about 150 words per minute. Every safety response appeared. Measured system waits: person ahead → PROTECTIVE_STOP 4.5 s; 4 crashes → LOCKOUT 8.1 s; LOCKOUT reset → validation 1.7 s; AI explanation 8.7 s.
+
+**Buttons that need two clicks** (the first click arms them and shows "⚠ Click again to confirm"): Repeated crash ×4, Operator LOCKOUT reset, Reset E-stop, Crash safety, Crash gateway, Fail next restart, Comm loss, Drop TCP link. E-STOP, Crash sensor and Operator ACK act on one click.
+
 The paced sequence is `node scripts/demo_sequence.mjs`. It drives the same allowlisted API as the dashboard buttons. Before each ACK it waits until QNX reports RECOVERY_VALIDATION, and it aborts loudly if a safety response is missing, so it cannot hide a fault. You can also click the same steps in the dashboard by hand. Times below are approximate.
 
 | Time | On screen | Say |
@@ -10,10 +14,10 @@ The paced sequence is `node scripts/demo_sequence.mjs`. It drives the same allow
 | 0:45 | **Clear** → MOVING again. | "Obstacle gone, motion resumes. This is a protective stop, not a fault." |
 | 0:55 | **Crash sensor** (SIMULATED FAULT) → SENSOR_FAULT; the supervisor pid changes. | "Now we kill the LiDAR driver process. QNX denies motion at once. The supervisor restarts the driver, but a restart is not trusted." |
 | 1:10 | Recovery checklist fills to 20/20 → RECOVERY_VALIDATION → **Operator ACK** → READY (not moving). | "Only after 20 consecutive valid frames does QNX ask for an operator acknowledgement. Even then the patrol does not resume by itself." |
-| 1:30 | **Repeated crash ×4** → LOCKOUT. Click ACK → rejected. | "Four failures in 60 seconds and the supervisor gives up: LOCKOUT. An ACK alone is refused. The LOCKOUT is written to disk, so a restart of the supervisor cannot clear it." |
+| 1:30 | **Repeated crash ×4** (click twice to confirm) → LOCKOUT. Point at the greyed-out **Operator ACK** button. | "Four failures in 60 seconds and the supervisor gives up: LOCKOUT. An ACK alone is not accepted; QNX rejects it. The LOCKOUT is written to disk, so a restart of the supervisor cannot clear it." |
 | 1:50 | **Operator LOCKOUT reset** → validation → ACK → READY. | "Only a deliberate operator reset, then full re-validation and ACK, restores the system." |
-| 2:05 | (manual click; not part of demo_sequence.mjs) **E-STOP** → EMERGENCY_STOP; **Reset E-stop** → validation → ACK. | "The emergency stop is open to every process and also persists across restarts." |
-| 2:15 | Incident replay tab → select the LOCKOUT incident → deterministic summary → optional **Explain with local AI**. | "Every incident is recorded from QNX events and can be replayed. The local AI explanation is advisory only. It cannot reach the control path, and it can be wrong." |
+| 2:05 | **E-STOP** (one click) → EMERGENCY_STOP; **Reset E-stop** (two clicks) → validation → ACK. | "The emergency stop is open to every process and also persists across restarts." |
+| 2:15 | Incident replay tab → select the incident with the most events (listed as **SENSOR_FAULT (SENSOR_LOST)**; it contains the 4 crashes and the LOCKOUT) → deterministic summary → optional **Explain with local AI**. | "Every incident is recorded from QNX events and can be replayed. The local AI explanation is advisory only. It cannot reach the control path, and it can be wrong." |
 | 2:30 | Audit log tab. End. | "Every decision you saw was made and reported by QNX." |
 
 ## Words to avoid

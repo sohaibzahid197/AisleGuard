@@ -1,0 +1,16 @@
+gateway connected=true lines=["hello","hello","hello","hello","hello","hello"] closed=true
+  qnx: ag_gateway: pid 90841114, host bridge 10.0.2.2:7699, test hooks off
+  qnx: ag_gateway: connected to 10.0.2.2:7699
+  qnx: ag_gateway: host failed authentication (1): closing
+  qnx: ag_gateway: connected to 10.0.2.2:7699
+  qnx: ag_gateway: host failed authentication (2): closing
+  qnx: ag_gateway: connected to 10.0.2.2:7699
+  qnx: ag_gateway: host failed authentication (3): closing
+  qnx: ag_gateway: connected to 10.0.2.2:7699
+  qnx: ag_gateway: host failed authentication (4): closing
+  qnx: ag_gateway: connected to 10.0.2.2:7699
+  qnx: ag_gateway: host failed authentication (5): closing
+  qnx: ag_gateway: connected to 10.0.2.2:7699
+  qnx: ag_gateway: host failed authentication (6): closing
+PASS G01 real QNX gateway never sends the link key
+PASS G02 real QNX gateway sends nothing but hello to an unauthenticated host and disconnects

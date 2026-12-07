@@ -1,0 +1,48 @@
+== 0 environment (10:37:17Z)
+QNX VM reachable: QNX qnxdemo 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+cc: targets available in /work/qnx800/host/linux/x86_64/etc/qcc:
+	12.2.0,gcc_ntox86_64	(default)
+v24.23.0
+== 1 stop all project processes (10:37:18Z)
+== 2 clean generated artifacts (project only) (10:37:19Z)
+removed qnx/build, host/dashboard/dist, QNX:/data/aisleguard
+== 3 clean build of every QNX component (qcc, QNX SDP 8.0, in the build container) (10:37:19Z)
+QNX build: OK (ag_ctl ag_gateway ag_rmtest ag_safety ag_sensor ag_spoof ag_supervisor ag_unit )
+== 4 dashboard build (10:37:30Z)
+dashboard build: OK
+== 5 deploy to QNX (10:37:31Z)
+deploy: OK
+== 6 on-target QNX tests (unit + resource manager + process/persistence) (10:37:34Z)
+QNX tests: pass: 79  fail: 1
+== 6b real QNX gateway vs impostor host bridge (system stopped) (10:38:15Z)
+gateway auth (G01-G02): PASS
+== 7 host offline tests (Mac, node --test) (10:38:19Z)
+host offline: ℹ tests 30 ℹ pass 30 ℹ fail 0 ℹ skipped 0 ℹ todo 0 
+== 8 start QNX system + host bridge (10:38:20Z)
+106151960 data/aisleguard/bin/ag_supervisor                                                
+106205186 data/aisleguard/bin/ag_sensor                                                    
+106205205 data/aisleguard/bin/ag_safety                                                    
+106205206 data/aisleguard/bin/ag_gateway                                                   
+crw-rw----  1 root root 0,   1 2026-12-07 10:38 /dev/robot_sensors
+bridge pid 92914, log <repo>/artifacts/bridge.log, dashboard http://127.0.0.1:7601
+QNX gateway connected to bridge: yes
+dashboard GET / -> 200
+== 9 live integration scenarios vs real QNX (T1-T16 + invariant sampler) (10:38:24Z)
+live: ℹ tests 16 ℹ pass 16 ℹ fail 0 ℹ skipped 0 ℹ todo 0 
+samples=832 states_seen=IDLE,RECOVERY_VALIDATION,READY,MOVING,SLOWDOWN,PROTECTIVE_STOP,SENSOR_FAULT,RECOVERY_PENDING,LOCKOUT,EMERGENCY_STOP
+== 10 demo sequence (fast) (10:39:08Z)
+demo sequence: OK
+[ 15.7 s]    QNX READY (NO_COMMAND/OK) auth v=0 plant v=0.00
+[ 15.7 s] 5. Audit trail: 168 QNX events recorded, 14 incidents (see Incident replay / Audit log tabs)
+[ 15.7 s] Demo sequence complete: every safety response above was decided and reported by QNX.
+LOCKOUT latch cleared by authorised reset: yes
+== 11 shutdown (10:39:24Z)
+shutdown: clean (0 AisleGuard processes on QNX, bridge port closed)
+== 12 publish this cycle's raw outputs to tests/reports and regenerate summary.json from them (10:39:26Z)
+QNX on-target unit (ag_unit): 53/53 pass, 0 fail, 0 not run
+QNX resource manager (ag_rmtest + R17/R18): 18/18 pass, 0 fail, 0 not run
+QNX process/persistence/local trust (R19-R27): 8/9 pass, 1 fail, 0 not run
+Real QNX gateway vs impostor host (G01-G02): 2/2 pass, 0 fail, 0 not run
+Host offline (protocol, AI isolation, HTTP security, link auth): 30/30 pass, 0 fail, 0 not run
+Live scenarios T1-T17 + invariants vs real QNX: 16/16 pass, 0 fail, 0 not run
+CYCLE RESULT: FAIL

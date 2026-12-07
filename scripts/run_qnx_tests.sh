@@ -62,7 +62,7 @@ hdr() { echo "# $1"; echo "# host: $(qnx_ssh 'uname -a')"; echo "# date: $(date 
     n0=\$(pidin -p ag_supervisor | awk 'NR>1{print \$1}' | sort -u | wc -l | tr -d ' ')
     n1=\$(pidin -p ag_sensor | awk 'NR>1{print \$1}' | sort -u | wc -l | tr -d ' '); n2=\$(pidin -p ag_safety | awk 'NR>1{print \$1}' | sort -u | wc -l | tr -d ' '); n3=\$(pidin -p ag_gateway | awk 'NR>1{print \$1}' | sort -u | wc -l | tr -d ' ')
     echo \"supervisor=\$n0 sensor=\$n1 safety=\$n2 gateway=\$n3\"
-    if [ \"\$n0\" = 1 ] && [ \"\$n1\" = 1 ] && [ \"\$n2\" = 1 ] && [ \"\$n3\" = 1 ]; then echo 'PASS R24 no duplicate children after supervisor restart'; else echo 'FAIL R24 no duplicate children after supervisor restart'; fi
+    if [ \"\$n0\" = 1 ] && [ \"\$n1\" = 1 ] && [ \"\$n2\" = 1 ] && [ \"\$n3\" = 1 ]; then echo 'PASS R24 no duplicate children after supervisor restart'; else echo 'FAIL R24 no duplicate children after supervisor restart'; echo 'R24 diagnostics:'; pidin -f an | grep -E 'ag_|safedose|flowsensor'; tail -8 \$L/ag_supervisor.log; fi
     echo '--- R25 event log written by a separate RR-10 thread; the control thread is FIFO ---'
     pidin -p ag_safety
     t1=\$(pidin -p ag_safety | awk 'NR>1 && \$2==1{print \$4}'); t2=\$(pidin -p ag_safety | awk 'NR>1 && \$2==2{print \$4}')

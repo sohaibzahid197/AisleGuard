@@ -1,0 +1,61 @@
+# AisleGuard unit tests executed on QNX (ag_unit)
+# host: QNX qnxdemo 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+# date: 2026-12-07T10:35:26Z
+AisleGuard unit tests (safety core + gateway parser)
+PASS U01 stopping distance formula
+PASS U02 v_cap is the inverse of stopping distance
+PASS U03 LiDAR beam geometry
+PASS U10 boot: INITIALIZING -> IDLE, motion denied
+PASS U11 recovery needs n_valid new frames then ACK
+PASS U12 ACK rejected outside RECOVERY_VALIDATION
+PASS U13 ACK rejected when data is stale at ACK time
+PASS U14 repeated (cached) frame does not count toward recovery
+PASS U15 invalid frame resets the validation counter
+PASS U16 stale frame resets the validation counter
+PASS U17 losing validity in RECOVERY_VALIDATION returns to RECOVERY_PENDING
+PASS U20 clear path: MOVING, authorised = requested
+PASS U21 speed request above v_max is clamped
+PASS U2A side shelving outside the travel corridor is ignored; corridor obstacle is not
+PASS U22 warning zone: SLOWDOWN capped at v_slow and v_cap
+PASS U23 protective zone: PROTECTIVE_STOP, move rejected
+PASS U24 obstacle inside stopping distance at speed: PROTECTIVE_STOP
+PASS U25 leaving PROTECTIVE_STOP needs hysteresis + clear_ticks
+PASS U26 bumper contact: PROTECTIVE_STOP
+PASS U27 reverse motion denied (no rear coverage)
+PASS U28 command timeout: authorisation drops to 0
+PASS U29 NaN command is never authorised
+PASS U30 stale LiDAR: SENSOR_FAULT
+PASS U31 stale between ticks: move request denied
+PASS U32 missing driver: SENSOR_FAULT
+PASS U33 NaN reading: SENSOR_FAULT INVALID
+PASS U34 out-of-range readings: SENSOR_FAULT
+PASS U35 sequence going backwards: SEQ_ERROR
+PASS U36 frozen LiDAR while encoders move: LIDAR_FROZEN
+PASS U37 identical frames while stationary are accepted
+PASS U38 encoder reports no motion while authorised: ENCODER_MISMATCH
+PASS U39 wheels turning with no authorisation: ENCODER_MISMATCH
+PASS U40 supervisor reports sensor lost: SENSOR_FAULT
+PASS U41 restarted sensor is not a recovered sensor
+PASS U42 silent supervisor: sensor untrusted, motion denied
+PASS U43 frozen LiDAR picture cannot pass recovery validation
+PASS U45 v_max clamped to what the beam pattern can protect
+    (closest unseen 0.30 m object: 0.863 m to contact; required 0.590 m at v_max 0.70 m/s)
+PASS U46 0.30 m object sweep: every unseen position still allows a stop
+PASS U47 transport backlog (frames queued 400 ms) is treated as stale
+PASS U48 constant delay is not flagged; 25 ms jitter does not trip
+PASS U49 driver restart resets the lag window
+PASS U4B capture clock going backwards fails closed
+PASS U4A SHA-256 / HMAC-SHA-256 known-answer vectors (link handshake)
+PASS U44 zero encoder does not shrink the stopping distance
+PASS U50 E-stop latches; RESET then validation + ACK required
+PASS U51 RESET without E-stop rejected
+PASS U52 LOCKOUT blocks motion; only operator reset clears it
+PASS U53 E-stop has priority, LOCKOUT persists after E-stop reset
+PASS U60 event log ids, ordering and ring wrap
+PASS U70 gateway parser accepts valid commands
+PASS U71 gateway parser rejects malformed/unknown/injection input
+PASS U72 NaN sensor values pass transport for downstream rejection
+     fuzz: 200000 steps, 1756 injected sensor faults, 21712 steps with non-zero authorisation, SR-0 held on every step
+PASS U90 SR-0 invariant holds over 200000 randomized steps
+SUMMARY unit total=53 pass=53 fail=0
+exit=0
