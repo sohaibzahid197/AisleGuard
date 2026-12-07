@@ -1,0 +1,35 @@
+# dependencies and build output
+node_modules/
+dist/
+build/
+qnx/build/
+
+# runtime output
+artifacts/runtime_logs/
+*.log
+
+# OS
+.DS_Store
+
+# QNX SDK, licences and keys (never commit)
+qnx800/
+.qnx/
+.ssh-qnx/
+*.qlic
+licenses/
+license.key
+id_ed25519*
+id_rsa*
+*.pem
+.env
+!evidence/build/*.log
+artifacts/link.token
+artifacts/bridge.pid
+artifacts/bridge.log
+
+# machine-specific settings
+scripts/env.local.sh
+# keep historical failure evidence
+!artifacts/*.log
+!tests/reports/**/*.log
+artifacts/bridge.log

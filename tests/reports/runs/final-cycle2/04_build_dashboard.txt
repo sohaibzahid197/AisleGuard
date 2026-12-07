@@ -1,0 +1,13 @@
+
+> aisleguard-dashboard@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v5.4.21 building for production...
+transforming...
+✓ 39 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.64 kB │ gzip:  0.44 kB
+dist/assets/index-ymwT1aLo.css   11.58 kB │ gzip:  3.43 kB
+dist/assets/index-CNwvKjcg.js   184.99 kB │ gzip: 59.12 kB
+✓ built in 213ms

@@ -1,0 +1,21 @@
+[  0.0 s] Connected to QNX gateway pid 76054548 (QNX 8.0); controller pid 76132370; v_max 0.702 m/s
+[  0.0 s] 1. READY. Start route patrol (the autopilot only REQUESTS motion)
+[  0.1 s]    QNX MOVING (OK/OK) auth v=0.6 plant v=0.10
+[  0.4 s] 2. A worker steps into the aisle ahead
+[  1.1 s]    QNX SLOWDOWN (OBSTACLE_WARNING/OK) auth v=0.35 plant v=0.60
+[  4.3 s]    QNX PROTECTIVE_STOP (INSIDE_STOP_DIST/OK) auth v=0 plant v=0.00 -> stopped, no contact (bumper=false)
+[  4.6 s]    Worker leaves the aisle
+[  5.2 s]    QNX MOVING (OK/OK) auth v=0.6 plant v=0.00
+[  5.5 s] 3. SIMULATED FAULT: the LiDAR driver process (ag_sensor) is killed on QNX
+[  5.6 s]    QNX SENSOR_FAULT (SENSOR_LOST/SENSOR_LOST) auth v=0 plant v=0.28
+[  7.8 s]    ag_supervisor restarted ag_sensor: pid 76136450 -> 76140546; QNX still denies motion: QNX SENSOR_FAULT (SENSOR_LOST/SENSOR_LOST) auth v=0 plant v=0.00
+[  8.8 s]   QNX RECOVERY_VALIDATION (VALIDATED/OK) auth v=0 plant v=0.00 -> operator ACK requested by QNX
+[  8.9 s]    QNX READY (NO_COMMAND/OK) auth v=0 plant v=0.00
+[  9.2 s] 4. SIMULATED FAULT: ag_sensor crashes 4 times within 60 s
+[ 14.0 s]    QNX LOCKOUT (LOCKOUT/SENSOR_LOST) auth v=0 plant v=0.00; supervisor failures 4/3 in 60s, sensor not restarted (pid -1)
+[ 14.0 s]    ACK alone -> rejected by QNX: ACK_REJECTED_STATE
+[ 14.3 s]    Operator LOCKOUT reset (supervisor), then full re-validation + ACK
+[ 15.6 s]   QNX RECOVERY_VALIDATION (VALIDATED/OK) auth v=0 plant v=0.00 -> operator ACK requested by QNX
+[ 15.7 s]    QNX READY (NO_COMMAND/OK) auth v=0 plant v=0.00
+[ 15.7 s] 5. Audit trail: 173 QNX events recorded, 14 incidents (see Incident replay / Audit log tabs)
+[ 15.7 s] Demo sequence complete: every safety response above was decided and reported by QNX.
