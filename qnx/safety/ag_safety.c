@@ -176,7 +176,7 @@ static void load_config(ag_cfg_t *cfg)
     fclose(f);
 }
 
-static unsigned spoof_rejects, orphan_ticks;
+static unsigned spoof_rejects, orphan_ticks, sup_silent_ticks;
 #define ESTOP_FILE AG_DATA_DIR "/estop.latched"
 /* returns 0 on success; the write is fsync'd together with the directory entry so it survives power loss */
 static int estop_persist(int on)
@@ -296,8 +296,11 @@ int main(void)
                 core_step(&core, &in, mono_ms(), rt_ms());
                 heartbeat();
                 flush_events();
-                if (getppid() <= 1 && ++orphan_ticks > 40) {   /* supervisor gone for 2 s: leave, motion stays denied */
+                /* supervisor gone for 2 s (no parent, or no state notice from it): leave, motion stays denied.
+                   The parent check alone is not enough on QNX 8.0, so silence from the supervisor also counts. */
+                if ((getppid() <= 1 && ++orphan_ticks > 40) || ++sup_silent_ticks > 40) {
                     printf("ag_safety: supervisor gone, exiting\n");
+                    fflush(stdout);
                     exit(EXIT_FAILURE);
                 }
                 break;
@@ -314,6 +317,7 @@ int main(void)
                     }
                     break;
                 }
+                sup_silent_ticks = 0;
                 core_set_sup(&core, (uint32_t)msg.pulse.value.sival_int, mono_ms(), rt_ms());
                 flush_events();
                 break;

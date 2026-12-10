@@ -23,6 +23,7 @@ hdr() { echo "# $1"; echo "# host: $(qnx_ssh 'uname -a')"; echo "# date: $(date 
 } > "$REP/rm_qnx.txt" 2>&1
 
 
+qnx_scp "$AG_ROOT/qnx/tests/ag_loadtest.sh" "$QNX_SSH_HOST:$QNX_DIR/ag_loadtest.sh"
 { hdr "AisleGuard process-level tests executed on QNX (supervisor restart / persistence / local trust)"
   # every check below uses fresh logs and positive evidence, so a missing tool or empty log cannot pass vacuously
   qnx_ssh "B=$QNX_DIR/bin; L=$QNX_DIR/logs; rm -f $QNX_DIR/lockout.latched $QNX_DIR/estop.latched $QNX_DIR/events.log $QNX_DIR/events.log.1; mkdir -p \$L; for f in ag_supervisor ag_safety ag_sensor ag_gateway; do : > \$L/\$f.log; done
@@ -67,6 +68,14 @@ hdr() { echo "# $1"; echo "# host: $(qnx_ssh 'uname -a')"; echo "# date: $(date 
     pidin -p ag_safety
     t1=\$(pidin -p ag_safety | awk 'NR>1 && \$2==1{print \$4}'); t2=\$(pidin -p ag_safety | awk 'NR>1 && \$2==2{print \$4}')
     if [ \"\${t1#\${t1%?}}\" = f ] && [ \"\$t2\" = 10r ] && [ -s $QNX_DIR/events.log ] && grep -q 'BOOT' $QNX_DIR/events.log; then echo 'PASS R25 separate log writer thread at prio 10 RR, events logged'; else echo \"FAIL R25 separate log writer thread at prio 10 RR, events logged (t1=\$t1 t2=\$t2)\"; fi
+    echo '--- R29 full CPU load from lower-priority work: controller keeps running, crashed sensor still restarted, motion stays denied ---'
+    on -p 22f sh $QNX_DIR/ag_loadtest.sh \$B
+    echo '--- R28 supervisor killed and NOT restarted: controller denies motion, then exits (fail closed) ---'
+    slay -s KILL ag_supervisor; sleep 1
+    s1=\$(\$B/ag_ctl status 2>/dev/null | head -3)
+    echo \"\$s1\"
+    sleep 3
+    if echo \"\$s1\" | grep -q 'authorised v=0.00' && echo \"\$s1\" | grep -q 'sensor ok=0' && ! pidin -p ag_safety 2>/dev/null | grep -q ag_safety; then echo 'PASS R28 lost supervisor: motion denied, controller exits'; else echo 'FAIL R28 lost supervisor: motion denied, controller exits'; pidin -p ag_safety; fi
     slay -s KILL ag_supervisor; slay -s KILL ag_gateway; slay -s KILL ag_safety; slay -s KILL ag_sensor; rm -f $QNX_DIR/lockout.latched $QNX_DIR/estop.latched
     true"
 } > "$REP/proc_qnx.txt" 2>&1

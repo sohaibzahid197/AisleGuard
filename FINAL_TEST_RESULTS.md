@@ -1,5 +1,23 @@
 # AisleGuard: final test results
 
+## Latest clean cycle, 11 Dec 2026: `final-cycle-r29`, 130 / 130 PASS
+Two on-target tests were added: **R28** (supervisor killed and not restarted: motion denied, controller exits) and
+**R29** (every CPU kept busy by lower-priority work: the controller keeps running, a killed sensor is still
+restarted, motion stays denied). Writing R28 exposed a real bug: the controller's "parent gone" check never fired on
+QNX 8.0, so it kept running (motion was still denied). It now also leaves after 2 s without supervisor notices.
+
+| Suite | Runs on | Result |
+|---|---|---|
+| Unit tests `ag_unit` | QNX | 53/53 |
+| Resource manager + R17/R18 | QNX | 18/18 |
+| Process, persistence, local trust, lost supervisor, CPU load (R19–R29) | QNX | 11/11 |
+| Gateway vs impostor host (G01–G02) | QNX + Mac | 2/2 |
+| Host offline (H01–H10, H20–H23, H30–H38, H40–H46) | Mac | 30/30 |
+| Live scenarios T1–T17 + invariants | Mac + real QNX | 16/16 |
+
+Raw outputs: `tests/reports/runs/final-cycle-r29/`. The sections below are the earlier history.
+
+
 Every number on this page comes from an actual execution. The raw outputs are in:
 - `tests/reports/runs/final-cycle1/`
 - `tests/reports/runs/final-cycle2/`
@@ -45,11 +63,11 @@ Six more clean cycles: `presub-cycle1`, `presub-cycle2` (127 checks, all pass), 
 | presub-cycle1 | 127 | 0 | 0 |
 | presub-cycle2 | 127 | 0 | 0 |
 | postfix-cycle1 | 128 | 0 | 0 |
-| postfix-cycle2 | 127 | **1 (R24, intermittent; see `FINAL_PRE_SUBMISSION_AUDIT.md`)** | 0 |
+| postfix-cycle2 | 127 | **1 (R24, intermittent; see `docs/archive/FINAL_PRE_SUBMISSION_AUDIT.md`)** | 0 |
 | postfix-cycle3 | 128 | 0 | 0 |
 | postfix-cycle4 | 128 | 0 | 0 |
 
-`tests/reports/` and the dashboard's Tests tab hold postfix-cycle4. Every dashboard control was clicked against the live system; the feature matrix is in `FINAL_PRE_SUBMISSION_AUDIT.md`. A paced demo rehearsal took 2:08.
+`tests/reports/` and the dashboard's Tests tab hold postfix-cycle4. Every dashboard control was clicked against the live system; the feature matrix is in `docs/archive/FINAL_PRE_SUBMISSION_AUDIT.md`. A paced demo rehearsal took 2:08.
 
 ## Browser and manual checks (not automated)
 Done once, in the built-in browser at 1920×1080, against the live system:

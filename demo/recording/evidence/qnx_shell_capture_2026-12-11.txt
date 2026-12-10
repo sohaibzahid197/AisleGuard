@@ -1,0 +1,24 @@
+### uname -sr
+QNX 8.0.0
+### pidin -F "%a %p %N" | grep ag_
+28602389  18f ag_supervisor     
+28602389  20f ag_supervisor     
+28655618  18f ag_sensor         
+28655634  10r ag_safety         
+28655634  18f ag_safety         
+28655636  10r ag_gateway        
+### slay -s KILL ag_sensor
+### ag_ctl status | head -3
+state=RECOVERY_PENDING reason=SENSOR_LOST result=OK
+authorised v=0.00 w=0.00  requested v=0.00 w=0.00
+sensor ok=0 reason=SENSOR_LOST seq=0 age_ms=31 fault_mode=0 valid=0/20
+### pidin -F "%a %p %N" | grep ag_
+28602389  18f ag_supervisor     
+28602389  20f ag_supervisor     
+28655634  10r ag_safety         
+28655634  18f ag_safety         
+28655636  10r ag_gateway        
+28799001  18f ag_sensor         
+### on -p 22f sh ag_loadtest.sh   # both CPUs busy with lower-priority work
+cpus=2 load_procs=2 ticks_before=226 ticks_after=307 sensor_pid 28799001 -> 33071134 authorised_v=0.00
+PASS R29 safety keeps running and recovers a crash under full lower-priority CPU load

@@ -33,6 +33,7 @@ static void print_status(const ag_status_t *s)
     printf("dmin=%.2f stop_dist=%.2f warn_dist=%.2f v_cap=%.2f v_enc=%.2f estop=%u sup_bits=0x%x controller_pid=%u\n",
            (double)s->dmin, (double)s->stop_dist, (double)s->warn_dist, (double)s->v_cap, (double)s->v_enc,
            s->estop_latched, s->sup_bits, s->boot_id);
+    printf("tick=%u\n", s->tick);
 }
 
 int main(int argc, char **argv)

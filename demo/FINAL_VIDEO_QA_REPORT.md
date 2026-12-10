@@ -48,3 +48,12 @@ Final file: `recording/exports/AISLEGUARD_FINAL_VIDEO_WITH_VOICEOVER.mp4` (narra
 | Sync | Each clip placed at its on-screen event (`voiceover/placement.json`); key words checked against frames with a local transcription (nothing sent online) |
 | Full decode | No errors |
 | Spoken claims | Checked against the code; no false claims, no QNX timing figures, no Linux comparison |
+
+## Version 2 (2:52): checks so far
+| Check | Result |
+|---|---|
+| Duration | 2:52.5 (under 3:00) |
+| Full decode | No errors |
+| Frames checked | Architecture slide, every zoom and caption, all four shell screens, end card: correct framing, nothing cut off |
+| Shell segment | Real output from the QNX target, unedited except that R29's tick counters are not shown |
+| Narration | A1–A11 placed as in version 1, shifted after the shell segment; new lines N1–N3 pending from the author |

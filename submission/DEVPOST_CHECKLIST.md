@@ -13,7 +13,7 @@ Source of every rule below: the official rules at https://qnx.devpost.com/rules 
 - [ ] **Repository URL:** https://github.com/sohaibzahid197/AisleGuard
   - [ ] Public, with the Apache-2.0 licence visible in the About section (checked: GitHub detects Apache-2.0)
   - [ ] README states the QNX version (8.0), the target (x86_64 QEMU VM) and the toolchain (qcc, QNX SDP 8.0)
-  - [ ] Latest local changes pushed by you (see `HANDOVER_REPORT.md`; nothing was pushed for you in this round)
+  - [ ] Latest local changes pushed by you 
 - [ ] **Video URL:** a YouTube link. The rules say the video must be uploaded to YouTube and made **publicly visible**. Use **Public**, not Unlisted or Private.
   - [ ] Under 3 minutes (judges need not watch beyond 3:00)
   - [ ] Shows the project working on its target (the live QNX VM)

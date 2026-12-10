@@ -11,6 +11,16 @@
 
 QNX SDP files, licences and SSH keys are **not** in this repository.
 
+### Setting up the toolchain and target from scratch
+
+- **Toolchain.** Install QNX SDP 8.0 with your own (free non-commercial) licence via QNX Software Center. Any Linux
+  container or host where `source qnxsdp-env.sh` puts `qcc` on the path works; set `QNX_CONTAINER` and `QNX_SDP_ENV`
+  to match. Without Docker, run `source qnxsdp-env.sh && make -C qnx ARCH=x86_64` directly.
+- **Target.** Build an x86_64 QEMU image with the SDP's image tooling (or use the QNX 8.0 quick-start VM), with
+  `sshd`, a writable `/data` and QEMU user-mode networking forwarding host `127.0.0.1:2222` to the VM's port 22
+  (the gateway reaches the Mac at `10.0.2.2`). Put the VM's root SSH key at `$QNX_SSH_KEY`.
+- **Check.** `scripts/qnx_vm_check.sh` confirms the VM answers before anything is deployed.
+
 ## Configuration (`scripts/env.sh`)
 
 Every value can be overridden from the environment:

@@ -41,3 +41,16 @@ The AisleGuard logo (`assets/logo/`) appears on the title card, on the end card 
 
 ## Voice-over (final version)
 The author recorded 11 clips (`voiceover/raw/`, not in git). `voiceover/clean/` holds them after silence trimming, high-pass, gentle noise reduction (afftdn), a soft gate, loudness normalisation and 30/50 ms edge fades. `voiceover/mix.py` places each clip at its event time (`voiceover/placement.json`) over a 12.4 s end card (`AG_END=12.4 python3 recording/selected/edit.py ...`) and writes `recording/exports/AISLEGUARD_FINAL_VIDEO_WITH_VOICEOVER.mp4` (2:37).
+
+## Version 2 (11 Dec 2026): `recording/exports/AISLEGUARD_FINAL_VIDEO_V2.mp4`, 2:52
+Built by `recording/selected/edit2.py` from the same live take 4. Added:
+- **Architecture slide** (`assets/arch.png`, rendered by `gfx2.mjs`) over the QNX-proof section, naming the QNX mechanisms.
+- **Zooms** (1.6×, ffmpeg `zoompan`) on the state badge and the robot at the protective stop, sensor fault, LOCKOUT and E-stop, so the key moment reads at normal viewing size. Zooming only enlarges real frames.
+- **Big captions** (`assets/cap_*.png`): PROTECTIVE STOP, QNX: MOTION DENIED, RESTART ≠ RECOVERY, LOCKOUT, E-STOP LATCHED.
+- **Live QNX shell segment** (16 s, `assets/term_*.png`, rendered by `term.mjs`) inserted after the first sensor recovery. It is a real
+  session captured on the QNX 8.0 target on 11 Dec 2026 (`recording/evidence/qnx_shell_capture_2026-12-11.txt`): the four processes,
+  `slay -s KILL ag_sensor`, QNX reporting RECOVERY_PENDING with authorised speed 0, the supervisor's new sensor pid, and test R29
+  passing with both CPUs busy. The R29 tick counters are left out on screen (no timing figures); the full output is in the capture file.
+  The shell's process ids differ from the dashboard's because it is a separate run, and the segment is labelled LIVE QNX SHELL.
+- Narration slots for three new short lines (`voiceover/clean/N1.wav`, `N2.wav`, `N3.wav`), used automatically when present.
+Every take event after the shell segment appears 15 s later than in version 1; narration A6–A11 moved by the same amount.

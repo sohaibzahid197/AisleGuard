@@ -18,7 +18,7 @@
 - FR-C4 Envelope: `stop_dist = margin + v·t_react + v²/(2·a_brake)`; `warn_dist = stop_dist + warn_extra`. Evaluated on the beams inside the direction-of-travel sector.
 - FR-C5 Decision: NORMAL / REDUCED (speed cap `v_slow`) / PROTECTIVE_STOP / SENSOR_FAULT / EMERGENCY_STOP, with a `reason_code` and readable reason text.
 - FR-C6 MOVE_REQ reply = authorised (v, ω), clamped by the decision. A command older than `cmd_timeout_ms` (default 250) → authorised = 0.
-- FR-C7 State machine as in plans/SYSTEM_ARCHITECTURE.md §4.
+- FR-C7 State machine as in archive/plans/SYSTEM_ARCHITECTURE.md §4.
 - FR-C8 Pulses from the supervisor: SENSOR_DOWN, SENSOR_UP. Heartbeat pulse to the supervisor every tick.
 - FR-C9 Event log: ring buffer (512 entries) + append to `/data/aisleguard/events.jsonl`. Each event: id, QNX timestamp, type, state before/after, decision, reason, sensor summary, supervisor action.
 - FR-C10 Thresholds from `/data/aisleguard/aisleguard.conf`, loaded at start only and reported in status. No runtime remote change.

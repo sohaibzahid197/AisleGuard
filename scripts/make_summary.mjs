@@ -26,7 +26,7 @@ function nodeTest(name, file, where) {
 const suites = [
   passFail('QNX on-target unit (ag_unit)', 'qnx/unit_qnx.txt', /^(PASS|FAIL) U/, 'QNX 8.0 VM'),
   passFail('QNX resource manager (ag_rmtest + R17/R18)', 'qnx/rm_qnx.txt', /^(PASS|FAIL) R/, 'QNX 8.0 VM'),
-  passFail('QNX process/persistence/local trust (R19-R27)', 'qnx/proc_qnx.txt', /^(PASS|FAIL) R/, 'QNX 8.0 VM'),
+  passFail('QNX process/persistence/local trust (R19-R29)', 'qnx/proc_qnx.txt', /^(PASS|FAIL) R/, 'QNX 8.0 VM'),
   passFail('Real QNX gateway vs impostor host (G01-G02)', 'gateway_auth.txt', /^(PASS|FAIL) G/, 'QNX 8.0 VM + Mac'),
   nodeTest('Host offline (protocol, AI isolation, HTTP security, link auth)', 'host/host_offline.txt', 'Mac'),
   nodeTest('Live scenarios T1-T17 + invariants vs real QNX', 'live_scenarios.txt', 'Mac host + QNX 8.0 VM'),

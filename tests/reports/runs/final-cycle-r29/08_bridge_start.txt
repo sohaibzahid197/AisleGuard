@@ -1,0 +1,1 @@
+bridge pid 78076, log ./artifacts/bridge.log, dashboard http://127.0.0.1:7601

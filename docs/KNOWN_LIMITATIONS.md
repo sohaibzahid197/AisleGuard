@@ -37,8 +37,9 @@
   `/dev/robot_sensors` or write the latch files.
 - **`/dev/robot_sensors` write path is not sender-restricted.** Any local process able to open the device
   (mode 0660, root) can write frames.
-- **The supervisor itself is not watched.** Nothing restarts `ag_supervisor`; the controller leaves after 2 s
-  without a parent and motion stays denied. Supervision by `procnto`/init (or `slm`) would be the next step.
+- **The supervisor itself is not restarted.** If `ag_supervisor` dies, motion is denied at once (its state notices stop) and
+  the controller exits after 2 s without supervisor notices (test R28), so the robot stays stopped until an operator
+  restarts the stack. Supervision by `procnto`/init (or `slm`) would be the next step.
 - **Demo test hooks.** `scripts/qnx_start.sh` passes `-T` by default so crash scenarios can be shown
   (`--no-test-hooks` disables them).
 - Custom supervisor instead of QNX `slm`. One robot, one gateway connection.

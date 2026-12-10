@@ -90,7 +90,7 @@ simulated time and inputs. 53 tests (U01–U4B).
 | R17 | device path removed when the driver is killed |
 | R18 | restarted driver re-registers the device |
 
-## 3. Process tests on QNX — `scripts/run_qnx_tests.sh` (R19–R27, 9 tests)
+## 3. Process tests on QNX — `scripts/run_qnx_tests.sh` (R19–R29, 11 tests)
 
 Run the real supervisor, controller and `ag_spoof` (a non-gateway local process) on the VM.
 
@@ -105,6 +105,8 @@ Run the real supervisor, controller and `ag_spoof` (a non-gateway local process)
 | R25 | event log written by a separate SCHED_RR priority 10 thread; control thread is SCHED_FIFO |
 | R26 | non-gateway MOVE / ACK / RESET refused (`NOT_PERMITTED`) while E-stop stays open |
 | R27 | E-stop latch restored after a full restart |
+| R28 | supervisor killed and not restarted: motion stays denied and the controller exits within about 2 s (fail closed) |
+| R29 | every CPU kept busy by lower-priority (FIFO 15) work: the controller keeps ticking, a killed sensor is still restarted, motion stays denied. The load stops itself after 6 s and the test runs above it, so it cannot lock the target. Pass/fail only; no timing figures are published |
 
 Run all QNX suites (stops any running AisleGuard instance first):
 
@@ -117,7 +119,7 @@ test plus `SUMMARY`), each headed with the QNX `uname -a` and a UTC timestamp.
 
 ## 4. Host tests — `node --test` (`host/backend/test/*.test.ts`)
 
-Numbering is grouped; 29 tests: H01–H09, H20–H23, H30–H38, H40–H46.
+Numbering is grouped; 30 tests: H01–H10, H20–H23, H30–H38, H40–H46.
 
 | ID | File | Check |
 |---|---|---|
@@ -130,6 +132,7 @@ Numbering is grouped; 29 tests: H01–H09, H20–H23, H30–H38, H40–H46.
 | H07 | protocol | move builder clamps and refuses non-finite |
 | H08 | protocol | frame builder validates seq and beams, NaN encoded |
 | H09 | summary_order | incident summary is chronological (LOCKOUT reset before the accepted ACK) |
+| H10 | audit_gap | a gap in QNX event ids is reported as AUDIT_GAP in the incident log |
 | H20 | ai_isolation | `ai.ts` imports only the incident module |
 | H21 | ai_isolation | `incidents.ts` does not import control modules |
 | H22 | ai_isolation | AI output never reaches an action/command path |
@@ -168,6 +171,8 @@ Runs the **real** `ag_gateway` on QNX against an impostor host bridge that does 
 | G02 | the gateway sends nothing but `hello` to an unauthenticated host and disconnects |
 
 ## 6. Live scenarios — `host/backend/test/live/scenarios.live.ts` (16 node tests: T1–T17 incl. T11b + INV)
+
+T6, T7, T9 and T10 run as one test (one sensor crash followed through restart, validation and ACK), so 19 labels make 16 tests.
 
 Run against the **real QNX system** through the running bridge (`AG_URL`, default
 http://127.0.0.1:7601). Requires QNX started **with test hooks** and the backend running.
