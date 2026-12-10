@@ -1,0 +1,50 @@
+== 2026-12-07T11:31:31Z live QNX processes
+QNX qnxdemo 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+     pid name                                                                             prio 
+117002261 data/aisleguard/bin/ag_supervisor                                                 18f 
+117002261 data/aisleguard/bin/ag_supervisor                                                 20f 
+117055490 data/aisleguard/bin/ag_sensor                                                     10f 
+117055506 data/aisleguard/bin/ag_safety                                                     10f 
+117055506 data/aisleguard/bin/ag_safety                                                     10r 
+117055508 data/aisleguard/bin/ag_gateway                                                    10r 
+117624857 proc/boot/pidin                                                                   10r 
+crw-rw----  1 root root 0,   1 2026-12-07 10:50 /dev/robot_sensors
+safety
+supervisor
+== source: resource manager, message passing, timer
+193:    iofunc_func_init(_RESMGR_CONNECT_NFUNCS, &connect_funcs, _RESMGR_IO_NFUNCS, &io_funcs);
+203:    int id = resmgr_attach(dpp, &rattr, AG_SENSOR_PATH, _FTYPE_ANY, 0, &connect_funcs, &io_funcs, &attr);
+204:    if (id == -1) { perror("ag_sensor: resmgr_attach " AG_SENSOR_PATH); return EXIT_FAILURE; }
+4: *  - name_attach("aisleguard/safety") : synchronous MsgSend/MsgReply service
+264:    name_attach_t *att = name_attach(NULL, AG_SAFETY_NAME, 0);
+265:    if (!att) { perror("ag_safety: name_attach"); return EXIT_FAILURE; }
+288:        int rcvid = MsgReceive(att->chid, &msg, sizeof msg, NULL);
+qnx/safety/ag_safety.c:5: *  - 50 ms timer pulse                : control tick, reads /dev/robot_sensors via devctl
+qnx/safety/ag_safety.c:63:/* Event log. The 50 ms control thread only copies new events into a bounded ring under a short mutex (no
+qnx/safety/ag_safety.c:277:    printf("ag_safety: pid %d attached %s, tick 50 ms\n", getpid(), AG_SAFETY_NAME);
+== speed cap
+25:| `v_max` | 1.00 m/s configured; clamped at start to the beam-resolution limit (about 0.70 m/s) | yes (0, 2] |
+26:| `v_slow` (cap in warning band) | 0.35 m/s, never above the effective `v_max` | yes (0, 1] |
+27:| `min_obj_w` (smallest object the beam pattern must catch) | 0.30 m | no |
+43:**Beam-resolution clamp** (`core_v_resolution`): with 15 beams 12.9° apart, an object at least `min_obj_w`
+44:wide is certainly hit by some beam only within a certain range. `v_max` is lowered at start to the highest
+63:| `ENCODER_MISMATCH` | ≥ 14 consecutive new frames where authorised v > 0.20 but encoders < 0.02, or authorised v < 0.01 but encoders > 0.30 m/s |
+== LOCKOUT rule
+38:#define MAX_FAILURES    3u          /* more than this many in the window -> LOCKOUT */
+115:static uint32_t failures_in_window(void)
+148:    e->failures_in_window = failures_in_window();
+222:    uint32_t f = failures_in_window();
+== AI isolation
+host/backend/src/ai.ts:13:const OLLAMA = process.env.AG_OLLAMA_URL ?? 'http://127.0.0.1:11434';
+27
+== check counts (postfix-cycle4)
+QNX on-target unit (ag_unit): 53/53 pass, 0 fail, 0 not run
+QNX resource manager (ag_rmtest + R17/R18): 18/18 pass, 0 fail, 0 not run
+QNX process/persistence/local trust (R19-R27): 9/9 pass, 0 fail, 0 not run
+Real QNX gateway vs impostor host (G01-G02): 2/2 pass, 0 fail, 0 not run
+Host offline (protocol, AI isolation, HTTP security, link auth): 30/30 pass, 0 fail, 0 not run
+Live scenarios T1-T17 + invariants vs real QNX: 16/16 pass, 0 fail, 0 not run
+== R20/R21/R27
+PASS R20 LOCKOUT restored after supervisor restart
+PASS R21 controller reports LOCKOUT after supervisor restart
+PASS R27 E-stop restored after restart

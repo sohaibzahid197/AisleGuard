@@ -33,3 +33,18 @@ scripts/env.local.sh
 !artifacts/*.log
 !tests/reports/**/*.log
 artifacts/bridge.log
+
+# demo media (hosted on YouTube, not in git)
+demo/recording/raw/
+demo/recording/exports/
+demo/recording/audio/
+demo/voiceover/raw/
+demo/voiceover/clean/
+*.mp4
+*.m4a
+*.wav
+.env.*
+*.key
+# keep the QNX build evidence the README links to
+!evidence/build/
+!evidence/build/*.log

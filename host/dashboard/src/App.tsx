@@ -72,12 +72,5 @@ export function App() {
 }
 
 function Logo() {
-  return (
-    <svg width="36" height="36" viewBox="0 0 32 32" aria-label="AisleGuard mark" className="logo">
-      <path d="M16 2 29 8v9c0 7-6 12-13 13C9 29 3 24 3 17V8z" fill="#0e2a3a" stroke="#22d3ee" strokeWidth="1.6" />
-      <path d="M10 22V12M22 22V12" stroke="#22d3ee" strokeWidth="1.6" />
-      <path d="M16 21l-3-4h6z" fill="#22d3ee" />
-      <path d="M16 16v-6" stroke="#5eead4" strokeWidth="1.6" strokeDasharray="1.5 1.2" />
-    </svg>
-  );
+  return <img src="./logo-144.png" width={36} height={36} alt="AisleGuard logo" className="logo" />;
 }

@@ -1,0 +1,128 @@
+{
+ "marks": [
+  {
+   "name": "hook",
+   "t": 0.4
+  },
+  {
+   "name": "arch",
+   "t": 7.34
+  },
+  {
+   "name": "authority",
+   "t": 24.99
+  },
+  {
+   "name": "moving",
+   "t": 26.64,
+   "auth_v": 0.6
+  },
+  {
+   "name": "human",
+   "t": 37.97
+  },
+  {
+   "name": "pstop",
+   "t": 42.88,
+   "dmin": 0.593
+  },
+  {
+   "name": "resumed",
+   "t": 48.73
+  },
+  {
+   "name": "sensor",
+   "t": 52.73
+  },
+  {
+   "name": "sensor_fault",
+   "t": 53.3
+  },
+  {
+   "name": "sensor_restarted",
+   "t": 54.53,
+   "from": 120864770,
+   "to": 121040898
+  },
+  {
+   "name": "recovery",
+   "t": 59.86
+  },
+  {
+   "name": "validated",
+   "t": 60.19
+  },
+  {
+   "name": "ready_not_moving",
+   "t": 64.21
+  },
+  {
+   "name": "lockout",
+   "t": 68.71
+  },
+  {
+   "name": "lockout_on",
+   "t": 77.9
+  },
+  {
+   "name": "lockout_validated",
+   "t": 86.87
+  },
+  {
+   "name": "lockout_ready",
+   "t": 88.89
+  },
+  {
+   "name": "estop",
+   "t": 91.89
+  },
+  {
+   "name": "estop_on",
+   "t": 92.41
+  },
+  {
+   "name": "estop_ready",
+   "t": 99.79
+  },
+  {
+   "name": "replay",
+   "t": 102.29
+  },
+  {
+   "name": "ai",
+   "t": 111.59
+  },
+  {
+   "name": "ai_done",
+   "t": 120.13,
+   "ai": "answered in 8.1 s"
+  },
+  {
+   "name": "audit",
+   "t": 125.13
+  },
+  {
+   "name": "tests",
+   "t": 130.46
+  },
+  {
+   "name": "end",
+   "t": 135.78
+  }
+ ],
+ "facts": {
+  "pids": [
+   120864770,
+   120864786,
+   120864788
+  ],
+  "qnx": "QNX 8.0",
+  "auth_v": 0.6,
+  "v_cap": 0.702,
+  "ack_disabled": true,
+  "incident_events": 32,
+  "ai": "answered in 8.1 s",
+  "ok": true
+ },
+ "recorded": "2026-12-07T12:07:11.472Z"
+}
