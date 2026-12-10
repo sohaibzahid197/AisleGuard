@@ -4,10 +4,10 @@
 
 **Safety before motion. A QNX 8.0 safety supervisor for a simulated autonomous warehouse robot.**
 
-**Demo video (2:37):** _link added at submission_ · **Licence:** Apache-2.0 · **Target:** QNX 8.0 x86_64
+**Demo video (2:52):** _link added at submission_ · **Licence:** Apache-2.0 · **Target:** QNX 8.0 x86_64
 
 A warehouse robot shares aisles with people and pallets. AisleGuard puts every motion decision on
-QNX: a deterministic safety controller checks that the sensor data can be trusted, computes a
+QNX: a rule-based (deterministic logic) safety controller checks that the sensor data can be trusted, computes a
 stopping envelope, and is the only component that can authorise motion. When sensors go stale,
 disagree or their driver crashes, motion is denied, the QNX supervisor restarts the failed process,
 and motion only returns after fresh data has been re-validated and an operator acknowledges.
@@ -22,7 +22,7 @@ and motion only returns after fresh data has been re-validated and an operator a
 
 1. **The key idea: a restart is not a recovery.** When the LiDAR driver crashes, the QNX supervisor restarts it, but
    AisleGuard does not trust the new process: it needs 20 fresh valid frames and an operator ACK, and even then the
-   robot does not drive off by itself. Four failures in 60 s give a **LOCKOUT** that is written to disk and survives
+   robot does not drive off by itself. Four failures in 60 s trigger a **LOCKOUT** that is written to disk and survives
    a supervisor restart.
 2. **Every motion decision is made on QNX.** The Mac only simulates the robot and *requests* speed; QNX authorises it.
    No authorisation for 300 ms means the simulated drive brakes.
@@ -30,13 +30,13 @@ and motion only returns after fresh data has been re-validated and an operator a
    pulse, `posix_spawn` supervision, FIFO priorities with the safety controller above everything but the supervisor,
    `ConnectClientInfo` sender checks, HMAC-authenticated link.
 4. **Proof:** 130 automated checks per clean cycle, 84 of them executed on the QNX target, including killing
-   processes for real, an impostor host, a lost supervisor and full CPU load from lower-priority work
+   processes for real, an impostor host, a lost supervisor, and a pass/fail check of our priority design under lower-priority load (a functional test of AisleGuard, not a QNX benchmark)
    ([Tests](#tests)). QNX build log: [evidence/build/qnx_build_x86_64.log](evidence/build/qnx_build_x86_64.log).
 
 ## What it demonstrates
 
 - A QNX **resource manager** (`/dev/robot_sensors`) as the sensor boundary: `read`, `write`, typed `devctl`.
-- A **deterministic safety controller** (`aisleguard/safety`) reached by native **message passing**
+- A **rule-based (deterministic logic) safety controller** (`aisleguard/safety`) reached by native **message passing**
   (`MsgSend`/`MsgReceive`/`MsgReply`), driven by a 50 ms **timer pulse**.
 - A **supervisor** that `posix_spawn`s every process, detects exits with `waitpid`, restarts the sensor
   driver with 1/2/4 s backoff, and enters **LOCKOUT** after more than 3 failures in 60 s.
@@ -81,7 +81,7 @@ older than 300 ms, or the link is down, the simulated drive brakes to a stop.
 ## Quick start
 
 Prerequisites: QNX SDP 8.0 toolchain in the `qnx-build` Docker container, a running QNX 8.0 x86_64
-QEMU VM reachable by SSH, Node.js 24 or newer (runs `.ts` directly). Set `QNX_HACK` (and the other values in `scripts/env.sh`) for your
+QEMU VM reachable by SSH, Node.js 24 or newer (it runs the `.ts` sources directly). Set `QNX_HACK` (and the other values in `scripts/env.sh`) for your
 machine. Details in [docs/BUILD_AND_RUN.md](docs/BUILD_AND_RUN.md).
 
 ```sh
@@ -110,7 +110,7 @@ cd host/backend && npm test          # Mac offline tests
 |---|---|---|
 | Safety-core unit tests `ag_unit` | QNX | 53 |
 | Resource manager `ag_rmtest` + R17/R18 | QNX | 18 |
-| Process, persistence, local trust, lost supervisor, CPU load (R19–R29) | QNX | 11 |
+| Process, persistence, local trust, lost supervisor, lower-priority load (R19–R29) | QNX | 11 |
 | Real gateway refuses an impostor host (G01–G02) | QNX + Mac | 2 |
 | Host offline: protocol, AI isolation, HTTP security, link auth | Mac | 30 |
 | Live scenarios T1–T17 + invariants against the real QNX system | Mac + QNX | 16 |
@@ -130,7 +130,7 @@ Patrol → person in the aisle (protective stop) → sensor driver killed (resta
 - A root process on QNX can defeat the local trust checks.
 - The Mac link is authenticated (HMAC-SHA-256) but not encrypted.
 - Objects smaller than the beam spacing (about 0.30 m) can fall between beams; the speed limit is set so they can still be stopped for.
-- The supervisor is not itself restarted: if it dies, motion is denied and stays denied.
+- The supervisor is not itself restarted: if it dies, motion is denied at once and the safety controller exits after 2 s without supervisor notices (test R28), so the robot stays stopped until an operator restarts the stack.
 
 More in [docs/KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md).
 

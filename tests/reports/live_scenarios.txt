@@ -1,20 +1,20 @@
-✔ T1 normal patrol: MOVING, authorised = requested (1378.186958ms)
-✔ T2 obstacle in warning zone: SLOWDOWN, auth <= v_slow (1001.682625ms)
-✔ T3 obstacle reaches stop distance: PROTECTIVE_STOP, auth 0, robot stops (4038.2875ms)
-✔ T4 stale sensor (driver stall): SENSOR_FAULT, auth 0 (1740.633208ms)
-✔ T5 encoder/LiDAR disagreement: SENSOR_FAULT, auth 0 (2346.929625ms)
-✔ T6+T7+T9+T10 sensor process crash -> supervisor restart -> validation -> ACK (2963.985916ms)
-✔ T8 corrupt frames keep the robot out of validation (4381.7895ms)
-✔ T11 communication loss host<->QNX: plant stops; recovery path after reconnect (4115.849875ms)
-✔ T11b TCP link drop: gateway reconnects, no motion without fresh authorisation (54.316375ms)
-✔ T12 safety controller crash: restart, starts non-moving, needs ACK (3007.23675ms)
-✔ T13 four sensor crashes within 60 s -> LOCKOUT; auth stays 0; operator reset (8235.528833ms)
-✔ T14 E-stop latches; ACK alone fails; RESET + ACK -> READY (2118.85725ms)
-✔ T15 E-stop latch survives a safety controller crash (3905.237292ms)
-✔ T16 QNX clamps requests above its beam-resolution speed limit (412.023166ms)
-samples=834 states_seen=IDLE,RECOVERY_VALIDATION,READY,MOVING,SLOWDOWN,PROTECTIVE_STOP,SENSOR_FAULT,RECOVERY_PENDING,LOCKOUT,EMERGENCY_STOP
-✔ T17 no surprise resume: a fault ends the patrol; ACK gives READY, not motion (3641.907208ms)
-✔ INV global invariants held for the whole run (4.628667ms)
+✔ T1 normal patrol: MOVING, authorised = requested (1376.016416ms)
+✔ T2 obstacle in warning zone: SLOWDOWN, auth <= v_slow (958.222417ms)
+✔ T3 obstacle reaches stop distance: PROTECTIVE_STOP, auth 0, robot stops (4237.982625ms)
+✔ T4 stale sensor (driver stall): SENSOR_FAULT, auth 0 (1624.529ms)
+✔ T5 encoder/LiDAR disagreement: SENSOR_FAULT, auth 0 (2285.085917ms)
+✔ T6+T7+T9+T10 sensor process crash -> supervisor restart -> validation -> ACK (2997.787375ms)
+✔ T8 corrupt frames keep the robot out of validation (4476.742958ms)
+✔ T11 communication loss host<->QNX: plant stops; recovery path after reconnect (4064.713291ms)
+✔ T11b TCP link drop: gateway reconnects, no motion without fresh authorisation (76.299875ms)
+✔ T12 safety controller crash: restart, starts non-moving, needs ACK (3099.346041ms)
+✔ T13 four sensor crashes within 60 s -> LOCKOUT; auth stays 0; operator reset (9009.456666ms)
+✔ T14 E-stop latches; ACK alone fails; RESET + ACK -> READY (2007.622708ms)
+✔ T15 E-stop latch survives a safety controller crash (4104.568041ms)
+✔ T16 QNX clamps requests above its beam-resolution speed limit (422.621917ms)
+samples=849 states_seen=IDLE,RECOVERY_VALIDATION,READY,MOVING,SLOWDOWN,PROTECTIVE_STOP,SENSOR_FAULT,RECOVERY_PENDING,LOCKOUT,EMERGENCY_STOP
+✔ T17 no surprise resume: a fault ends the patrol; ACK gives READY, not motion (3627.283167ms)
+✔ INV global invariants held for the whole run (4.525667ms)
 ℹ tests 16
 ℹ suites 0
 ℹ pass 16
@@ -22,4 +22,4 @@ samples=834 states_seen=IDLE,RECOVERY_VALIDATION,READY,MOVING,SLOWDOWN,PROTECTIV
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 43540.240125
+ℹ duration_ms 44570.577792

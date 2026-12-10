@@ -1,0 +1,5 @@
+51453976 data/aisleguard/bin/ag_supervisor                                                
+51535893 data/aisleguard/bin/ag_sensor                                                    
+51580948 data/aisleguard/bin/ag_safety                                                    
+51580950 data/aisleguard/bin/ag_gateway                                                   
+crw-rw----  1 root root 0,   1 2026-12-10 21:24 /dev/robot_sensors

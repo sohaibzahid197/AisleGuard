@@ -1,5 +1,5 @@
 gateway connected=true lines=["hello","hello","hello","hello","hello","hello"] closed=true
-  qnx: ag_gateway: pid 28028950, host bridge 10.0.2.2:7699, test hooks off
+  qnx: ag_gateway: pid 50769945, host bridge 10.0.2.2:7699, test hooks off
   qnx: ag_gateway: connected to 10.0.2.2:7699
   qnx: ag_gateway: host failed authentication (1): closing
   qnx: ag_gateway: connected to 10.0.2.2:7699

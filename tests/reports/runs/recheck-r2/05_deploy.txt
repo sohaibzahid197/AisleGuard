@@ -1,0 +1,21 @@
+total 1218
+-rwxr-xr-x  1 root root  33936 2026-12-10 21:23 ag_ctl
+-rwxr-xr-x  1 root root  97184 2026-12-10 21:23 ag_gateway
+-rwxr-xr-x  1 root root  55504 2026-12-10 21:23 ag_rmtest
+-rwxr-xr-x  1 root root 101816 2026-12-10 21:23 ag_safety
+-rwxr-xr-x  1 root root  55648 2026-12-10 21:23 ag_sensor
+-rwxr-xr-x  1 root root  11616 2026-12-10 21:23 ag_spoof
+-rwxr-xr-x  1 root root  64784 2026-12-10 21:23 ag_supervisor
+-rwxr-xr-x  1 root root 204872 2026-12-10 21:23 ag_unit
+DEPLOY OK -> /data/aisleguard
+total 1218
+-rwxr-xr-x  1 root root  33936 2026-12-10 21:23 ag_ctl
+-rwxr-xr-x  1 root root  97184 2026-12-10 21:23 ag_gateway
+-rwxr-xr-x  1 root root  55504 2026-12-10 21:23 ag_rmtest
+-rwxr-xr-x  1 root root 101816 2026-12-10 21:23 ag_safety
+-rwxr-xr-x  1 root root  55648 2026-12-10 21:23 ag_sensor
+-rwxr-xr-x  1 root root  11616 2026-12-10 21:23 ag_spoof
+-rwxr-xr-x  1 root root  64784 2026-12-10 21:23 ag_supervisor
+-rwxr-xr-x  1 root root 204872 2026-12-10 21:23 ag_unit
+/data/aisleguard/bin/ag_safety: ELF shared object, 64-bit LSB x86-64, dynamic (/usr/lib/ldqnx-64.so.2), BuildID=3362899e5c532d93277769f8448e9b99, not stripped
+QNX qnxdemo 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64

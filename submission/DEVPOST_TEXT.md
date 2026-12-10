@@ -5,7 +5,7 @@
 **Tagline:** A restart is not a recovery. A QNX 8.0 safety controller that keeps warehouse robots still until failed software has proved itself again.
 
 ## The one idea
-Most fault-tolerant demos stop at "the process crashed and was restarted". AisleGuard treats that as the dangerous moment: a freshly restarted LiDAR driver is an *untrusted* driver. On QNX, motion stays denied until the new driver delivers 20 fresh, valid frames **and** an operator acknowledges. Even then the robot does not drive off on its own. A driver that keeps failing (4 times in 60 s) is locked out, and the lockout is written to disk so not even a supervisor restart can lift it.
+Most fault-tolerant demos stop at "the process crashed and was restarted". AisleGuard treats that as the dangerous moment: a freshly restarted LiDAR driver is an *untrusted* driver. On QNX, motion stays denied until the new driver delivers 20 fresh, valid frames **and** an operator acknowledges. Even then the robot does not drive off on its own. A driver that keeps failing (4 times in 60 s) is locked out, and the lockout is written to disk, so not even a supervisor restart can lift it.
 
 ## Inspiration
 Warehouse robots share aisles with people. When a sensor dies, a process crashes or the network hiccups, the one thing that must not happen is motion nobody authorised. We wanted to show how a real-time OS can keep that guarantee when individual parts fail.
@@ -21,7 +21,7 @@ AisleGuard is a safety controller for a simulated warehouse robot. The decisions
 - **ag_supervisor** spawns and watches every process. It restarts a crashed driver, but a restart never restores motion: QNX requires 20 consecutive valid frames plus an operator ACK. After four failures in 60 s it latches LOCKOUT, which is persisted to disk and survives a supervisor restart.
 - **ag_gateway** is the only networked process. It authenticates the host bridge with a mutual HMAC-SHA-256 challenge-response and relays only allowlisted commands.
 
-A Mac-side simulator, the plant, sends only *requests*. The robot moves solely on fresh QNX authorisation; stale authorisation makes the drive watchdog brake. A React command centre shows live state, fault injection labelled SIMULATED, incident replay and an audit log. An optional local LLM (Ollama) writes **advisory** incident explanations. It has no path to the controls, and its text can be wrong.
+The Mac-side simulator (the plant) only sends *requests*. The robot moves solely on fresh QNX authorisation; stale authorisation makes the drive watchdog brake. A React command centre shows live state, fault injection labelled SIMULATED, incident replay and an audit log. An optional local LLM (Ollama) writes **advisory** incident explanations. It has no path to the controls, and its text can be wrong.
 
 ## How we built it
 C11 on QNX SDP 8.0 (qcc, x86_64), running in the QNX 8.0 QEMU VM. Each QNX mechanism has a specific job:
@@ -48,15 +48,15 @@ Host side: Node.js 24 (TypeScript run directly by node) for the bridge and plant
   - an impostor bridge
 
   Each of these has a test that runs **on QNX**.
-- Proving the priority design, not just describing it: with every CPU kept busy by lower-priority work, the QNX safety controller keeps running, a killed sensor driver is still restarted and motion stays denied (test R29, pass/fail only).
+- Testing our priority design, not just describing it: an automated pass/fail test (R29) runs lower-priority load on every CPU and checks that AisleGuard's controller still denies motion and that a killed sensor driver is still restarted. This is a functional test of our application, not a QNX benchmark, and no timing figures are published.
 - Finding our own bug: the controller was meant to stop itself if its supervisor disappeared, but the parent check never fired on QNX 8.0. Motion stayed denied, so it still failed safe, but we added a second trigger (silence from the supervisor) and an on-target test (R28).
 - Limiting speed to what the beam spacing can actually protect. The configured 1.0 m/s is clamped to about 0.70 m/s for objects 0.30 m wide or wider.
 
 ## Accomplishments
-- Every safety decision is made on QNX 8.0, and every fault in the demo is a real fault on QNX: the LiDAR driver process is really killed, and the supervisor really restarts it.
+- Every safety decision is made on QNX 8.0, and the key fault is real: the LiDAR driver process is really killed on QNX, and the supervisor really restarts it. Other faults (bad frames, link loss) are injected by the test tools.
 - Our own test suites run on the QNX 8.0 VM and the Mac in repeated clean build-deploy-test cycles. Each cycle runs 130 automated checks, 84 of them on the QNX target:
   - 53 unit tests compiled with qcc and run on QNX
-  - 18 resource-manager tests and 11 process, persistence, local-trust, lost-supervisor and CPU-load tests on QNX
+  - 18 resource-manager tests and 11 process, persistence, local-trust, lost-supervisor and lower-priority-load tests on QNX
   - 2 tests where the real QNX gateway refuses an impostor host
   - 30 host tests
   - 16 live scenarios against the running QNX system
@@ -66,7 +66,7 @@ Host side: Node.js 24 (TypeScript run directly by node) for the bridge and plant
 ## Limitations (honest list)
 - A demonstrator, **not certified**; the robot, sensors and warehouse are simulated.
 - Root on QNX can defeat the local process checks; the host link is authenticated but not encrypted.
-- Objects narrower than 0.30 m can fall between LiDAR beams; the supervisor itself is not restarted (if it dies, motion is denied and stays denied).
+- Objects narrower than 0.30 m can fall between LiDAR beams; the supervisor itself is not restarted (if it dies, motion is denied and the controller exits after 2 s, test R28).
 - The AI explanation is advisory and can be wrong. Full list: `docs/KNOWN_LIMITATIONS.md`.
 
 ## What we learned
@@ -78,7 +78,7 @@ People and robots increasingly share the same warehouse aisles. The hard part of
 ## What's next
 - Restart the supervisor itself from the OS (procnto/`slm`).
 - A real LiDAR driver behind the same `/dev/robot_sensors` interface, and a ROS 2 bridge.
-- Work towards the industry safety standards for driverless industrial trucks as future work.
+- Work towards the industry safety standards for driverless industrial trucks.
 - Encrypt the link.
 - Run on real hardware with a real LiDAR.
 - A proper safety case. AisleGuard is a demonstrator and is **not certified**.

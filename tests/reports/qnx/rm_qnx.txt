@@ -1,6 +1,6 @@
 # AisleGuard resource manager tests executed on QNX (ag_rmtest)
 # host: QNX qnxdemo 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
-# date: 2026-12-10T20:58:34Z
+# date: 2026-12-10T21:26:07Z
 AisleGuard resource-manager runtime tests on /dev/robot_sensors
 PASS R01 device path registered as character device
 PASS R02 open + devctl GET_SNAPSHOT
@@ -25,5 +25,5 @@ PASS R17 device path removed when driver dies
 --- R18 restart the driver: path is registered again by a new pid ---
 PASS R18 restarted driver re-registers device
 AisleGuard sensor driver (QNX resource manager)
-driver_pid=19423254 seq=0 have_data=0 age_ms=0 health=0x1 fault_mode=0
+driver_pid=55255062 seq=0 have_data=0 age_ms=0 health=0x1 fault_mode=0
 accepted=0 rejected=0 malformed=0 plant_seq=0

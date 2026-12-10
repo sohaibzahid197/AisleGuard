@@ -33,6 +33,9 @@ BOXES = [(8, 193, 1904, 259, M['arch'] + 11.0, M['authority'] - .5),
          (290, 114, 232, 30, M['replay'] + 1.6, M['replay'] + 6.6), (1504, 750, 400, 22, M['ai_done'] + .1, M['ai_done'] + 4.6),
          (8, 193, 1904, 259, M['tests'] + 1.3, M['end'] + .2)]
 MASKS = [(514, 154, 76, 22, M['arch'], M['authority'] + .4), (514, 154, 76, 22, M['tests'] - .2, FOOT_END)]
+# no live QNX timing values on screen (licence rule): QNX rx age and sensor frame age, while the Live tab shows
+for (t0, t1) in [(0, M['arch']), (M['authority'], M['replay'] - .05)]:
+    MASKS += [(246, 186, 130, 38, t0, t1), (1060, 988, 200, 40, t0, t1)]
 # zoom windows (start, end, zoom, centre x, centre y): state badge + robot, enlarged so they read at normal size
 ZOOMS = [(M['pstop'] - .3, M['pstop'] + 4.2, 1.6, 600, 400),
          (M['sensor_fault'] - .2, M['sensor_fault'] + 2.6, 1.6, 600, 400),
@@ -105,7 +108,7 @@ def final(take_t): return take_t + o1 + (SHIFT if take_t >= INS else 0)
 # narration: clip -> start time in the final video (seconds). A1-A5 sit before the shell segment, A6+ after it.
 P = {1: 0.5, 2: 21.0, 3: 37.6, 4: 46.6, 5: 61.2}
 P.update({k: v + SHIFT for k, v in {6: 84.5, 7: 101.3, 8: 117.0, 9: 137.8, 10: 145.5, 11: 154.6}.items()})
-EXTRA = {'N1': o2 + 0.6, 'N2': P[6] + 10.5, 'N3': final(M['replay']) + 0.4}   # new lines: QNX shell; LOCKOUT reset; replay intro
+EXTRA = {'N1': 78.2, 'N2': 109.9, 'N3': 123.2, 'N4': 144.6}   # final-video times: QNX shell; LOCKOUT reset; before replay; audit log
 clips = [(f'{VO}/A{k}.wav', t) for k, t in P.items()] + [(f'{VO}/{k}.wav', t) for k, t in EXTRA.items() if os.path.exists(f'{VO}/{k}.wav')]
 inp = ['-loop', '1', '-framerate', '30', '-t', f'{TITLE}', '-i', f'{A}/title_card.png', '-i', FOOT, '-i', TERMV,
        '-loop', '1', '-framerate', '30', '-t', f'{END}', '-i', f'{A}/end_card.png']

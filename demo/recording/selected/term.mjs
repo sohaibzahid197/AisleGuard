@@ -10,6 +10,7 @@ const lt = blocks.find((b) => b.cmd.startsWith('on -p 22f')); lt.out = lt.out.fi
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const before = blocks[1].out.find((l) => /ag_sensor/.test(l)).trim().split(/\s+/)[0];
 const line = (l) => {
+  l = l.replace(/ age_ms=\d+/, ''); // no live timing values on screen
   let h = esc(l);
   if (/ag_sensor/.test(l)) h = `<span style="background:rgba(255,176,32,.25);color:#FFD27A">${h}</span>`;
   if (/RECOVERY_PENDING|authorised v=0\.00/.test(l)) h = `<span style="color:#FF8A8D">${h}</span>`;
@@ -19,7 +20,7 @@ const line = (l) => {
 const font = "'Helvetica Neue', Helvetica, Arial, sans-serif";
 const stages = [[0, 1], [0, 1, 2, 3], [0, 1, 2, 3, 4], [0, 1, 2, 3, 4, 5]];
 const notes = ['Real QNX 8.0 target: the four AisleGuard processes', 'Sensor driver killed for real: QNX denies motion at once',
-  `Supervisor started a new sensor process (pid ${before} → new pid)`, 'Both CPUs busy with lower-priority work: safety still works'];
+  `Supervisor started a new sensor process (pid ${before} → 28799001)`, 'Lower-priority load on both CPUs: our pass/fail test still passes'];
 const b = await chromium.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' });
 const p = await b.newPage({ viewport: { width: 1920, height: 1080 } });
 for (let i = 0; i < stages.length; i++) {

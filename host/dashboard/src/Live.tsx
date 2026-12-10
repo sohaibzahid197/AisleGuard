@@ -35,7 +35,7 @@ export function Overview({ view, offline }: P) {
       {lockout && <div className="lockout-banner">⊘ LOCKOUT — robot held by QNX supervisor. Operator LOCKOUT reset required.</div>}
       <div className="grid2">
         <KV k="Host ↔ QNX link" v={l?.connected ? <span className="ok">● connected</span> : <span className="bad">● disconnected</span>} />
-        <KV k="QNX rx age" v={`${int(q?.rx_age_ms)} ms`} tone={offline ? 'bad' : undefined} />
+        <KV k="QNX status" v={offline ? 'stale' : 'fresh'} tone={offline ? 'bad' : 'ok'} />
         <KV k="Gateway pid" v={int(l?.gateway?.gateway_pid)} />
         <KV k="Controller pid" v={int(q?.boot)} stale={offline} />
       </div>
@@ -104,8 +104,8 @@ export function Sensors({ view, offline }: P) {
           <KV k="bumper" v={offline ? '—' : q?.bumper ? '● CONTACT' : '○ clear'} tone={q?.bumper ? 'bad' : undefined} stale={offline} />
           <KV k="seq" v={int(q?.seq)} stale={offline} />
           <div className={`kv ${offline ? 'stale' : ''}`}>
-            <span className="k">age vs stale</span>
-            <span className="v">{int(age)} / {stale} ms</span>
+            <span className="k">frame freshness</span>
+            <span className="v">{(age ?? 0) > stale ? 'stale' : 'fresh'} (limit {stale} ms)</span>
             <div className="bar"><i style={{ width: `${Math.min(100, ((age ?? 0) / stale) * 100)}%`, background: (age ?? 0) > stale ? '#ef4444' : '#22d3ee' }} /></div>
           </div>
           <KV k="fault_mode" v={offline ? '—' : q?.fault_mode ? <>{FAULT_MODES[q.fault_mode] ?? q.fault_mode} <SimTag /></> : 'none'} tone={q?.fault_mode ? 'bad' : undefined} stale={offline} />

@@ -106,7 +106,7 @@ Run the real supervisor, controller and `ag_spoof` (a non-gateway local process)
 | R26 | non-gateway MOVE / ACK / RESET refused (`NOT_PERMITTED`) while E-stop stays open |
 | R27 | E-stop latch restored after a full restart |
 | R28 | supervisor killed and not restarted: motion stays denied and the controller exits within about 2 s (fail closed) |
-| R29 | every CPU kept busy by lower-priority (FIFO 15) work: the controller keeps ticking, a killed sensor is still restarted, motion stays denied. The load stops itself after 6 s and the test runs above it, so it cannot lock the target. Pass/fail only; no timing figures are published |
+| R29 | every CPU kept busy by lower-priority (FIFO 15) work: the controller keeps ticking, a killed sensor is still restarted, motion stays denied. The load stops itself after 6 s and the test runs above it, so it cannot lock the target. Pass/fail only: a functional test of AisleGuard, not a QNX benchmark; no timing figures are published |
 
 Run all QNX suites (stops any running AisleGuard instance first):
 

@@ -75,7 +75,7 @@ qnx_scp "$AG_ROOT/qnx/tests/ag_loadtest.sh" "$QNX_SSH_HOST:$QNX_DIR/ag_loadtest.
     s1=\$(\$B/ag_ctl status 2>/dev/null | head -3)
     echo \"\$s1\"
     sleep 3
-    if echo \"\$s1\" | grep -q 'authorised v=0.00' && echo \"\$s1\" | grep -q 'sensor ok=0' && ! pidin -p ag_safety 2>/dev/null | grep -q ag_safety; then echo 'PASS R28 lost supervisor: motion denied, controller exits'; else echo 'FAIL R28 lost supervisor: motion denied, controller exits'; pidin -p ag_safety; fi
+    if echo \"\$s1\" | grep -q 'authorised v=0.00' && echo \"\$s1\" | grep -q 'sensor ok=0' && ! pidin -p ag_safety 2>/dev/null | grep -q ag_safety && grep -q 'supervisor gone, exiting' \$L/ag_safety.log; then echo 'PASS R28 lost supervisor: motion denied, controller exits'; else echo 'FAIL R28 lost supervisor: motion denied, controller exits'; pidin -p ag_safety; fi
     slay -s KILL ag_supervisor; slay -s KILL ag_gateway; slay -s KILL ag_safety; slay -s KILL ag_sensor; rm -f $QNX_DIR/lockout.latched $QNX_DIR/estop.latched
     true"
 } > "$REP/proc_qnx.txt" 2>&1

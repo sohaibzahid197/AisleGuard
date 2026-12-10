@@ -1,6 +1,6 @@
 # AisleGuard process-level tests executed on QNX (supervisor restart / persistence / local trust)
 # host: QNX qnxdemo 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
-# date: 2026-12-10T20:58:38Z
+# date: 2026-12-10T21:26:11Z
 --- R19 four real sensor crashes (SIGKILL from outside) -> LOCKOUT persisted to disk ---
 PASS R19 LOCKOUT entered and persisted
 --- R20 supervisor killed and restarted: LOCKOUT is restored, sensor stays down ---
@@ -25,16 +25,16 @@ supervisor=1 sensor=1 safety=1 gateway=1
 PASS R24 no duplicate children after supervisor restart
 --- R25 event log written by a separate RR-10 thread; the control thread is FIFO ---
      pid tid name                         prio STATE          Blocked                     
-20475928   1 ata/aisleguard/bin/ag_safety  18f RECEIVE        1                           
-20475928   2 ata/aisleguard/bin/ag_safety  10r NANOSLEEP                                  
+56463387   1 ata/aisleguard/bin/ag_safety  18f RECEIVE        1                           
+56463387   2 ata/aisleguard/bin/ag_safety  10r NANOSLEEP                                  
 PASS R25 separate log writer thread at prio 10 RR, events logged
 --- R29 full CPU load from lower-priority work: controller keeps running, crashed sensor still restarted, motion stays denied ---
-cpus=2 load_procs=2 ticks_before=74 ticks_after=155 sensor_pid 20475927 -> 23584798 authorised_v=0.00
+cpus=2 load_procs_alive=2 sensor_lost_seen=1 sensor_pid 56463385 -> 56811554 authorised_v=0.00
 PASS R29 safety keeps running and recovers a crash under full lower-priority CPU load
 --- R28 supervisor killed and NOT restarted: controller denies motion, then exits (fail closed) ---
 state=IDLE reason=VALIDATING result=OK
 authorised v=0.00 w=0.00  requested v=0.00 w=0.00
-sensor ok=0 reason=SENSOR_LOST seq=0 age_ms=24 fault_mode=0 valid=0/20
+sensor ok=0 reason=SENSOR_LOST seq=0 age_ms=31 fault_mode=0 valid=0/20
 PASS R28 lost supervisor: motion denied, controller exits
 slay: Unable to find process 'ag_supervisor'
 slay: Unable to find process 'ag_safety'

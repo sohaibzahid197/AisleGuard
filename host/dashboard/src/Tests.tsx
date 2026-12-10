@@ -56,7 +56,7 @@ export function QnxProof({ view, offline }: { view: View | null; offline: boolea
         <div><span className="k">controller pid</span>{int(q?.boot)}</div>
         <div><span className="k">supervisor pid</span>{int(sup?.boot)}</div>
         <div><span className="k">sensor / safety / gw</span>{pids.map((p) => (p === -1 ? 'down' : String(p))).join(' / ') || '—'}</div>
-        <div><span className="k">tick</span><b className="mono">{int(tick)}</b> {rate !== null && <span className="muted">(+{rate.toFixed(1)}/s)</span>}</div>
+        <div><span className="k">tick</span><b className="mono">{int(tick)}</b> {rate !== null && <span className="muted">{rate > 0 ? '(ticking)' : '(stopped)'}</span>}</div>
         <div><span className="k">gw frames / bad</span>{int(q?.gw?.frames)} / {int(q?.gw?.bad)}</div>
         <div><span className="k">test hooks</span>{l?.gateway?.test_hooks ? 'enabled' : 'off'}</div>
       </div>

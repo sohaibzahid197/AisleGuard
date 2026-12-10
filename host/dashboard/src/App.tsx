@@ -47,7 +47,7 @@ export function App() {
         </div>
         <div className="disclaimer">Simulation / engineering demonstrator — not a certified safety system</div>
       </header>
-      {offline && view && <div className="offline-bar">✕ QNX OFFLINE — {view.link?.connected ? `no fresh status (rx age ${view.qnx?.rx_age_ms ?? '—'} ms)` : 'host ↔ QNX link down'}{view.qnx_offline?.error ? ` · ${view.qnx_offline.error}` : ''}. Live safety values are stale.</div>}
+      {offline && view && <div className="offline-bar">✕ QNX OFFLINE — {view.link?.connected ? 'no fresh status' : 'host ↔ QNX link down'}{view.qnx_offline?.error ? ` · ${view.qnx_offline.error}` : ''}. Live safety values are stale.</div>}
       {!view ? <div className="loading"><span className="spin" /> Connecting to AisleGuard backend…</div> : (
         <main className={`tab-${tab}`}>
           {tab === 'live' && (

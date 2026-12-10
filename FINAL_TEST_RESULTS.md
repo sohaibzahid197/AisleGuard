@@ -2,15 +2,15 @@
 
 ## Latest clean cycle, 11 Dec 2026: `final-cycle-r29`, 130 / 130 PASS
 Two on-target tests were added: **R28** (supervisor killed and not restarted: motion denied, controller exits) and
-**R29** (every CPU kept busy by lower-priority work: the controller keeps running, a killed sensor is still
-restarted, motion stays denied). Writing R28 exposed a real bug: the controller's "parent gone" check never fired on
-QNX 8.0, so it kept running (motion was still denied). It now also leaves after 2 s without supervisor notices.
+**R29** (lower-priority load on every CPU: the controller still denies motion and a killed sensor is still
+restarted; a pass/fail test of AisleGuard, not a QNX benchmark). Writing R28 exposed a real bug: the controller's "parent gone" check never fired on
+QNX 8.0, so it kept running (motion was still denied). It now also exits after 2 s without supervisor notices.
 
 | Suite | Runs on | Result |
 |---|---|---|
 | Unit tests `ag_unit` | QNX | 53/53 |
 | Resource manager + R17/R18 | QNX | 18/18 |
-| Process, persistence, local trust, lost supervisor, CPU load (R19–R29) | QNX | 11/11 |
+| Process, persistence, local trust, lost supervisor, lower-priority load (R19–R29) | QNX | 11/11 |
 | Gateway vs impostor host (G01–G02) | QNX + Mac | 2/2 |
 | Host offline (H01–H10, H20–H23, H30–H38, H40–H46) | Mac | 30/30 |
 | Live scenarios T1–T17 + invariants | Mac + real QNX | 16/16 |
@@ -51,7 +51,7 @@ The shared QEMU VM itself was not restarted; it is shared infrastructure and was
 | LOCKOUT latch cleared after an authorised reset | QNX | yes | yes |
 | Clean shutdown | QNX + Mac | yes | yes |
 
-**Totals per cycle:** 127 automated checks, all PASS. 0 fail, 0 skipped, 0 blocked, 0 not run.
+**Totals per cycle (these earlier cycles):** 127 automated checks, all PASS. 0 fail, 0 skipped, 0 blocked, 0 not run.
 
 The QNX-compiled category means the qcc build of all 8 binaries; it succeeded in both cycles with `-Wall -Wextra -Werror`.
 
