@@ -1,0 +1,29 @@
+# AisleGuard resource manager tests executed on QNX (ag_rmtest)
+# host: QNX qnxdemo 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+# date: 2026-12-10T22:02:15Z
+AisleGuard resource-manager runtime tests on /dev/robot_sensors
+PASS R01 device path registered as character device
+PASS R02 open + devctl GET_SNAPSHOT
+PASS R03 write frame is published in snapshot
+PASS R04 read() returns human-readable snapshot
+PASS R05 wrong-size write rejected EINVAL
+PASS R06 bad magic rejected EINVAL
+PASS R07 bad protocol version rejected EINVAL
+PASS R08 duplicate frame rejected EALREADY
+PASS R09 implausible frame flagged AG_H_INVALID
+PASS R10 1000-frame burst all accepted in order
+PASS R11 invalid fault mode rejected
+PASS R12 simulated STALL freezes publication; clear resumes
+PASS R13 simulated CORRUPT publishes flagged invalid data
+PASS R14 unknown devctl rejected
+PASS R15 snapshot devctl with undersized buffer rejected
+PASS R16 4 concurrent readers x 200 snapshots
+SUMMARY rm total=16 pass=16 fail=0
+exit=0
+--- R17 kill the driver: the kernel removes the device path ---
+PASS R17 device path removed when driver dies
+--- R18 restart the driver: path is registered again by a new pid ---
+PASS R18 restarted driver re-registers device
+AisleGuard sensor driver (QNX resource manager)
+driver_pid=58621974 seq=0 have_data=0 age_ms=0 health=0x1 fault_mode=0
+accepted=0 rejected=0 malformed=0 plant_seq=0

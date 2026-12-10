@@ -24,6 +24,6 @@
 | SR-10 | Controller restart → INITIALIZING → IDLE. Motion needs validation + ACK. |
 | SR-11 | Restart budget exceeded → LOCKOUT. Manual intervention only (documented command). |
 | SR-12 | AI analyst has no path to send MOVE/ACK/RESET. It is a separate read-only module on the Mac with no QNX connection. |
-| SR-13 | The plant must not move without a fresh authorisation (drive watchdog, 250 ms). |
+| SR-13 | The plant must not move without a fresh authorisation (drive watchdog, 300 ms). |
 | SR-14 | Every state change and every denial writes an event with a reason. |
 | SR-15 | Thresholds are read-only at runtime and shown in the UI as "demo parameters". |

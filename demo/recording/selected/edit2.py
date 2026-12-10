@@ -32,10 +32,14 @@ BOXES = [(8, 193, 1904, 259, M['arch'] + 11.0, M['authority'] - .5),
          (1732, 108, 172, 54, M['lockout_on'] + 4.6, M['lockout_on'] + 7.0),
          (290, 114, 232, 30, M['replay'] + 1.6, M['replay'] + 6.6), (1504, 750, 400, 22, M['ai_done'] + .1, M['ai_done'] + 4.6),
          (8, 193, 1904, 259, M['tests'] + 1.3, M['end'] + .2)]
-MASKS = [(514, 154, 76, 22, M['arch'], M['authority'] + .4), (514, 154, 76, 22, M['tests'] - .2, FOOT_END)]
+MASKS = [(514, 154, 150, 22, M['arch'], M['authority'] + .4), (514, 154, 150, 22, M['tests'] - .2, FOOT_END)]
 # no live QNX timing values on screen (licence rule): QNX rx age and sensor frame age, while the Live tab shows
+LK0, LK1 = 77.6, 86.2   # LOCKOUT banner shown (take time): panel A shifts down by 60 px
+for (t0, t1) in [(0, M['arch']), (M['authority'], LK0), (LK1, M['replay'] - .05)]:
+    MASKS += [(246, 186, 130, 38, t0, t1)]
+MASKS += [(246, 246, 130, 38, LK0, LK1)]
 for (t0, t1) in [(0, M['arch']), (M['authority'], M['replay'] - .05)]:
-    MASKS += [(246, 186, 130, 38, t0, t1), (1060, 988, 200, 40, t0, t1)]
+    MASKS += [(1060, 988, 200, 40, t0, t1)]
 # zoom windows (start, end, zoom, centre x, centre y): state badge + robot, enlarged so they read at normal size
 ZOOMS = [(M['pstop'] - .3, M['pstop'] + 4.2, 1.6, 600, 400),
          (M['sensor_fault'] - .2, M['sensor_fault'] + 2.6, 1.6, 600, 400),
@@ -108,7 +112,7 @@ def final(take_t): return take_t + o1 + (SHIFT if take_t >= INS else 0)
 # narration: clip -> start time in the final video (seconds). A1-A5 sit before the shell segment, A6+ after it.
 P = {1: 0.5, 2: 21.0, 3: 37.6, 4: 46.6, 5: 61.2}
 P.update({k: v + SHIFT for k, v in {6: 84.5, 7: 101.3, 8: 117.0, 9: 137.8, 10: 145.5, 11: 154.6}.items()})
-EXTRA = {'N1': 78.2, 'N2': 109.9, 'N3': 123.2, 'N4': 144.6}   # final-video times: QNX shell; LOCKOUT reset; before replay; audit log
+EXTRA = {'N1a': 78.6, 'N1b': 88.9, 'N2': 109.5, 'N3': 127.0, 'N4': 144.6}   # final-video times: QNX shell (2 parts); LOCKOUT reset; replay; audit
 clips = [(f'{VO}/A{k}.wav', t) for k, t in P.items()] + [(f'{VO}/{k}.wav', t) for k, t in EXTRA.items() if os.path.exists(f'{VO}/{k}.wav')]
 inp = ['-loop', '1', '-framerate', '30', '-t', f'{TITLE}', '-i', f'{A}/title_card.png', '-i', FOOT, '-i', TERMV,
        '-loop', '1', '-framerate', '30', '-t', f'{END}', '-i', f'{A}/end_card.png']
@@ -123,4 +127,4 @@ json.dump({'total_s': round(total, 3), 'insert_take_s': INS, 'shell_final_s': [r
            'end_card_final_s': round(o4, 2), 'narration_final_s': {os.path.basename(p): round(t, 2) for p, t in clips},
            'zooms_take_s': ZOOMS, 'captions_take_s': CAPS, 'arch_take_s': ARCH},
           open(f'{D}/recording/selected/edit2_decisions.json', 'w'), indent=1)
-print('total', round(total, 2), 'shell at', round(o2, 2), 'N1 at', round(EXTRA['N1'], 2), 'N2 at', round(EXTRA['N2'], 2), 'end card', round(o4, 2))
+print('total', round(total, 2), 'shell at', round(o2, 2), 'N1a at', EXTRA['N1a'], 'N2 at', round(EXTRA['N2'], 2), 'end card', round(o4, 2))

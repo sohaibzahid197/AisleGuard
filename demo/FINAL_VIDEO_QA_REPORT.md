@@ -56,4 +56,4 @@ Final file: `recording/exports/AISLEGUARD_FINAL_VIDEO_WITH_VOICEOVER.mp4` (narra
 | Full decode | No errors |
 | Frames checked | Architecture slide, every zoom and caption, all four shell screens, end card: correct framing, nothing cut off |
 | Shell segment | Real output from the QNX target, unedited except that R29's tick counters are not shown |
-| Narration | A1–A11 placed as in version 1, shifted after the shell segment; new lines N1–N3 pending from the author |
+| Narration | A1–A11 placed as in version 1, shifted after the shell segment; new lines N1–N4 recorded and placed (N1 split in two over the shell screens) |

@@ -41,7 +41,7 @@ shutdown: clean (0 AisleGuard processes on QNX, bridge port closed)
 == 12 publish this cycle's raw outputs to tests/reports and regenerate summary.json from them (21:00:27Z)
 QNX on-target unit (ag_unit): 53/53 pass, 0 fail, 0 not run
 QNX resource manager (ag_rmtest + R17/R18): 18/18 pass, 0 fail, 0 not run
-QNX process/persistence/local trust (R19-R27): 11/11 pass, 0 fail, 0 not run
+QNX process/persistence/local trust (R19-R29): 11/11 pass, 0 fail, 0 not run
 Real QNX gateway vs impostor host (G01-G02): 2/2 pass, 0 fail, 0 not run
 Host offline (protocol, AI isolation, HTTP security, link auth): 30/30 pass, 0 fail, 0 not run
 Live scenarios T1-T17 + invariants vs real QNX: 16/16 pass, 0 fail, 0 not run

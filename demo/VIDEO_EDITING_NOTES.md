@@ -52,5 +52,5 @@ Built by `recording/selected/edit2.py` from the same live take 4. Added:
   `slay -s KILL ag_sensor`, QNX reporting RECOVERY_PENDING with authorised speed 0, the supervisor's new sensor pid, and test R29
   passing with both CPUs busy. The R29 tick counters are left out on screen (no timing figures); the full output is in the capture file.
   The shell's process ids differ from the dashboard's because it is a separate run, and the segment is labelled LIVE QNX SHELL.
-- Narration slots for three new short lines (`voiceover/clean/N1.wav`, `N2.wav`, `N3.wav`), used automatically when present.
+- Narration: four new short lines (`voiceover/clean/N1a.wav`, `N1b.wav`, `N2.wav`, `N3.wav`, `N4.wav`: QNX shell, LOCKOUT reset, before replay, audit log), used automatically when present.
 Every take event after the shell segment appears 15 s later than in version 1; narration A6–A11 moved by the same amount.

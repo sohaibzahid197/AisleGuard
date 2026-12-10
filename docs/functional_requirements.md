@@ -40,7 +40,7 @@
 - FR-P1 2D warehouse (shelves, aisles, a 20 × 12 m floor), a differential-drive robot, and scripted waypoints.
 - FR-P2 Ray-cast LiDAR (15 beams, 180°, 8 m), wheel encoders, bumper. Configurable noise.
 - FR-P3 Obstacles: static, moving (a "worker" walking across an aisle) and drag-to-place.
-- FR-P4 Applies **only** the QNX-authorised velocity. Its drive watchdog brakes to 0 if there is no authorisation for 250 ms (plant behaviour).
+- FR-P4 Applies **only** the QNX-authorised velocity. Its drive watchdog brakes to 0 if there is no authorisation for 300 ms (plant behaviour).
 - FR-P5 Scenario scripts T1 to T14 (deterministic seeds).
 
 ## FR-D: Command Center (React + TS)

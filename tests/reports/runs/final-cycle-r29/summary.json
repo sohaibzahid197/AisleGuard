@@ -23,7 +23,7 @@
    "where": "QNX 8.0 VM"
   },
   {
-   "name": "QNX process/persistence/local trust (R19-R27)",
+   "name": "QNX process/persistence/local trust (R19-R29)",
    "total": 11,
    "pass": 11,
    "fail": 0,

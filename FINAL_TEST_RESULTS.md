@@ -1,9 +1,9 @@
 # AisleGuard: final test results
 
-## Latest clean cycle, 11 Dec 2026: `final-cycle-r29`, 130 / 130 PASS
-Two on-target tests were added: **R28** (supervisor killed and not restarted: motion denied, controller exits) and
-**R29** (lower-priority load on every CPU: the controller still denies motion and a killed sensor is still
-restarted; a pass/fail test of AisleGuard, not a QNX benchmark). Writing R28 exposed a real bug: the controller's "parent gone" check never fired on
+## Latest clean cycle, 11 Dec 2026: `final-cycle-r29` and `final-r3`, 130 / 130 PASS each
+Two on-target tests were added: **R28** (supervisor killed and not restarted: motion denied, and the controller logs "supervisor gone, exiting" and exits) and
+**R29** (lower-priority load on every CPU, load processes checked alive: the controller still denies motion, and a killed
+sensor is reported as SENSOR_LOST and is still restarted; a pass/fail test of AisleGuard, not a QNX benchmark). Writing R28 exposed a real bug: the controller's "parent gone" check never fired on
 QNX 8.0, so it kept running (motion was still denied). It now also exits after 2 s without supervisor notices.
 
 | Suite | Runs on | Result |

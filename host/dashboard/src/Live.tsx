@@ -105,7 +105,7 @@ export function Sensors({ view, offline }: P) {
           <KV k="seq" v={int(q?.seq)} stale={offline} />
           <div className={`kv ${offline ? 'stale' : ''}`}>
             <span className="k">frame freshness</span>
-            <span className="v">{(age ?? 0) > stale ? 'stale' : 'fresh'} (limit {stale} ms)</span>
+            <span className="v">{age == null ? '—' : age > stale ? 'stale' : 'fresh'} (limit {stale} ms)</span>
             <div className="bar"><i style={{ width: `${Math.min(100, ((age ?? 0) / stale) * 100)}%`, background: (age ?? 0) > stale ? '#ef4444' : '#22d3ee' }} /></div>
           </div>
           <KV k="fault_mode" v={offline ? '—' : q?.fault_mode ? <>{FAULT_MODES[q.fault_mode] ?? q.fault_mode} <SimTag /></> : 'none'} tone={q?.fault_mode ? 'bad' : undefined} stale={offline} />

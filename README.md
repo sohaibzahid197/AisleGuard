@@ -80,6 +80,9 @@ older than 300 ms, or the link is down, the simulated drive brakes to a stop.
 
 ## Quick start
 
+**No QNX?** The host checks run anywhere with Node.js 24: `cd host/backend && npm ci && npm test` (30 offline tests) and
+`cd host/dashboard && npm ci && npm run build`. The on-target results are in [FINAL_TEST_RESULTS.md](FINAL_TEST_RESULTS.md) and [tests/reports/runs/](tests/reports/runs/).
+
 Prerequisites: QNX SDP 8.0 toolchain in the `qnx-build` Docker container, a running QNX 8.0 x86_64
 QEMU VM reachable by SSH, Node.js 24 or newer (it runs the `.ts` sources directly). Set `QNX_HACK` (and the other values in `scripts/env.sh`) for your
 machine. Details in [docs/BUILD_AND_RUN.md](docs/BUILD_AND_RUN.md).
