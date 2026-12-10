@@ -4,7 +4,7 @@
 
 **Safety before motion. A QNX 8.0 safety supervisor for a simulated autonomous warehouse robot.**
 
-**Demo video (2:52):** _link added at submission_ · **Licence:** Apache-2.0 · **Target:** QNX 8.0 x86_64
+**Demo video (2:52):** [https://youtu.be/htidhXj9XJQ](https://youtu.be/htidhXj9XJQ) · **Licence:** Apache-2.0 · **Target:** QNX 8.0 x86_64
 
 A warehouse robot shares aisles with people and pallets. AisleGuard puts every motion decision on
 QNX: a rule-based (deterministic logic) safety controller checks that the sensor data can be trusted, computes a

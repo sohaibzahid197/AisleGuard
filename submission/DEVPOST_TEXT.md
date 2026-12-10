@@ -88,4 +88,4 @@ qnx, c, node.js, typescript, react, vite, qemu, ollama
 
 ## Links (you fill these in)
 - Repository: https://github.com/sohaibzahid197/AisleGuard
-- Video (under 3 min, YouTube): <URL after you upload>
+- Video (under 3 min, YouTube): https://youtu.be/htidhXj9XJQ
